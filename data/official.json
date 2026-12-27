@@ -164,6 +164,14 @@
           "source": "openrouter",
           "openrouter_id": "openai/gpt-6.2-sol"
         },
+        "gpt-6.3-astra": {
+          "input": 8,
+          "output": 40,
+          "cache_read": 0.4,
+          "pricing_url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+          "verified_at": "2026-12-27",
+          "note": "Standard 文本价，按单次请求输入 ≤272,000 token 计算。超过该阈值，整次请求按长上下文档：每百万输入 $16、输出 $60、缓存读取 $0.80。示例用量是多次请求的合计，不代表单次请求。"
+        },
         "gpt-6.2-astra": {
           "input": 8,
           "output": 40,

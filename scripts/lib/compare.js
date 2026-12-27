@@ -7,7 +7,7 @@
   const rows = data.rows.filter(r => !r.station.demo);
   const models = [...new Map(rows.map(r => [r.model.id, r.model])).values()]
     .sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'));
-  const quick = ['claude-sonnet-5-5', 'gpt-6.2-sol', 'deepseek-flash', 'kimi-k3-1-pro']
+  const quick = ['claude-sonnet-5-5', 'gpt-6.3-astra', 'deepseek-flash', 'kimi-k3-1-pro']
     .map(id => models.find(m => m.id === id)).filter(Boolean);
   const model = byId('qc-model'), query = byId('qc-search');
   const input = byId('qc-input'), output = byId('qc-output');
@@ -93,7 +93,7 @@
     return '<div class="qc-ref"><span>' + kind + (r.peak ? '（谷时）' : '')
       + ' <strong>' + total(estimate(r.effective, qty)) + '</strong> / 示例用量'
       + (numeric(peak) ? '；峰时 ' + total(peak) : '') + '</span>'
-      + link(r.pricing_url, '查看参考价来源') + '</div>';
+      + link(r.pricing_url, '查看参考价来源') + (r.note ? '<p class="qc-hint">' + esc(r.note) + '</p>' : '') + '</div>';
   }
   const group = (title, entries, qty, empty) => !entries.length && !empty ? '' :
     '<section class="qc-section"><h3>' + title + '</h3>' + (entries.length
@@ -101,7 +101,13 @@
       : '<p class="qc-empty">' + empty + '</p>') + '</section>';
   function options() {
     const q = query.value.trim().toLowerCase();
-    const matches = models.filter(m => q.split(/\s+/).every(term => (m.id + ' ' + m.label + ' ' + m.vendor).toLowerCase().includes(term)));
+    const compact = value => value.replace(/[^a-z0-9]/g, '');
+    const matches = models.filter(m => {
+      const text = (m.id + ' ' + m.label + ' ' + m.vendor).toLowerCase();
+      return q.split(/\s+/).every(term => text.includes(term))
+        || (compact(q).length > 0 && compact(text).includes(compact(q)))
+        || (m.id === 'gpt-6.3-astra' && compact(q) === 'astra63');
+    });
     const keep = matches.some(m => m.id === selected);
     if (!keep) selected = matches[0]?.id || '';
     model.replaceChildren(...matches.map(m => new Option(m.label, m.id)));

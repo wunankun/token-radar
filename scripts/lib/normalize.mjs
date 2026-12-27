@@ -63,8 +63,8 @@ export function buildOfficialIndex(official) {
         provider_name: p.name,
         pricing_url: price.source === 'openrouter' && /^[a-z0-9_.-]+\/[a-z0-9_.:-]+$/i.test(price.openrouter_id || '')
           ? `https://openrouter.ai/${price.openrouter_id}`
-          : p.pricing_url,
-        verified_at: p.verified_at ?? null,
+          : (price.pricing_url ?? p.pricing_url),
+        verified_at: price.verified_at ?? p.verified_at ?? null,
         usd: {
           input: num(price.input),
           output: num(price.output),
@@ -262,7 +262,7 @@ export function normalizeEntry({ station, modelId, model, stationModel, official
       recharge: station.recharge || null,
       calc_adjust: adj.join(' '),
       health: health || null,
-      note: stationModel?.note ?? null,
+      note: stationModel?.note ?? (mode === "official" ? official?.note : null) ?? null,
       peak: stationModel?.peak || ((mode === 'official' || mode === 'multiplier') && official?.peak ? official.peak : null),
       pricing_url: mode === 'official'
         ? official?.pricing_url ?? station.pricing_url ?? station.homepage ?? null

@@ -78,6 +78,20 @@
     ],
     "context": 400000
   },
+  "gpt-6.3-astra": {
+    "label": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "popularity": 87,
+    "official": {
+      "provider": "openai",
+      "model": "gpt-6.3-astra"
+    },
+    "aliases": [
+      "gpt-6.3-astra",
+      "gpt-6-3-astra"
+    ],
+    "context": 1050000
+  },
   "gpt-6.2-astra": {
     "label": "GPT-6.2 Astra",
     "vendor": "OpenAI",
