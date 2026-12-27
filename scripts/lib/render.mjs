@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const css = readFileSync(join(HERE, 'style.css'), 'utf8');
 const clientJs = readFileSync(join(HERE, 'client.js'), 'utf8');
+const compareJs = readFileSync(join(HERE, 'compare.js'), 'utf8');
 
 function esc(s) {
   return String(s == null ? '' : s)
@@ -27,11 +28,11 @@ function fmtTime(iso) {
 export function renderSite({ meta, rows, models, config }) {
   const site = config.site || {};
   const repo = site.repo || 'YOUR_GITHUB/YOUR_REPO';
-  const title = `${site.name || 'Token 雷达'} · AI 中转站 × 官方 价格排行`;
+  const title = `${site.name || 'Token 雷达'} · 按模型比 API 价格`;
   const [owner, repoName] = repo.split('/');
   const pageUrl = `https://${owner}.github.io/${repoName}/`;
   const description =
-    '把 AI 中转站的「倍率」「美元计价」「订阅套餐」统一折算成人民币到手价，和官方直购价格对齐比较。价格来源逐条标注，可回溯。';
+    '选一个模型，用同样的请求量比人民币报价。按量价和订阅分开，价格来源逐条可查。';
 
   const data = JSON.stringify({ meta, rows })
     .replace(/</g, '\\u003c')
@@ -67,10 +68,10 @@ ${css}
 
   <header class="top">
     <div class="brandline">
-      <h1>${esc(site.name || 'Token 雷达')}<span class="dot"> · </span>中转站 × 官方 价格排行</h1>
+      <h1>${esc(site.name || 'Token 雷达')}<span class="dot"> · </span>按模型比 API 价格</h1>
     </div>
-    <p class="tagline">${esc(site.tagline || '')}</p>
-    <div class="meta-line">
+    <p class="tagline">${esc(description)}</p>
+    <div class="meta-line qc-top-meta">
       <span>更新 <b>${esc(fmtTime(meta.generated_at))}</b></span>
       <span>站点 <b>${meta.counts.stations}</b></span>
       <span>价格行 <b>${meta.counts.rows}</b></span>
@@ -80,7 +81,36 @@ ${css}
 
   </header>
 
-  <section class="kpis" id="kpis"></section>
+  <main id="quick-compare" class="qc">
+    <section class="qc-controls" aria-labelledby="qc-heading">
+      <h2 id="qc-heading">你想用哪个模型？</h2>
+      <label for="qc-search">搜索模型名或型号</label>
+      <input id="qc-search" type="search" placeholder="例如 Claude Sonnet 5.5、GPT-6.2 Sol" autocomplete="off" aria-controls="qc-model">
+      <div id="qc-shortcuts" class="qc-shortcuts" aria-label="常用型号"></div>
+      <label for="qc-model" class="qc-model-label">选择要比较的型号</label>
+      <select id="qc-model"></select>
+    </section>
+    <noscript>请启用 JavaScript 查看价格和用量估算。</noscript>
+    <div id="qc-tabs" class="qc-tabs" role="group" aria-label="计费方式">
+      <button type="button" data-mode="payg" aria-pressed="true">按量付费</button>
+      <button type="button" data-mode="subscription" aria-pressed="false">订阅套餐</button>
+    </div>
+    <details id="qc-usage" class="qc-usage">
+      <summary id="qc-usage-summary">示例用量：70 万输入 + 30 万输出</summary>
+      <div class="qc-inputs">
+        <label for="qc-input">输入（万 token）</label><input id="qc-input" type="number" min="0" max="1000000" step="any" value="70">
+        <label for="qc-output">输出（万 token）</label><input id="qc-output" type="number" min="0" max="1000000" step="any" value="30">
+        <button id="qc-reset" type="button">恢复示例</button>
+      </div>
+      <p>按输入和输出计算，不含缓存、充值优惠及支付手续费。</p>
+    </details>
+    <p id="qc-status" class="qc-hint" aria-live="polite"></p>
+    <div id="qc-results"></div>
+  </main>
+
+  <details class="qc-advanced">
+    <summary>高级数据：全站明细与完整模型目录</summary>
+    <p class="qc-hint">此处保留原始比价口径供查阅，折扣列为旧版统一用量下的数学比较，不代表实扣。</p>
 
   <div class="controls">
     <input id="f-q" type="search" placeholder="搜索站点 / 模型…" autocomplete="off">
@@ -145,8 +175,10 @@ ${css}
   </section>`;
   })()}
 
+  </details>
+
   <section class="method">
-    <details open>
+    <details>
       <summary>价格怎么算的</summary>
       <div class="body">
         <p>不同站的计价口径不一样，本站统一折成<b>人民币 / 百万 token 的到手价</b>再比。目前有三类：</p>
@@ -157,11 +189,11 @@ ${css}
         </ul>
 <pre>优惠力度 = 1 − 混合成本 ÷ 官方混合成本   （越大越便宜，负数表示比官方贵）
 混合成本 = 输入权重 × 输入价 + 输出权重 × 输出价   （权重见 config.json）</pre>
-        <p class="note">每个价格格左边是这站的到手价，右边灰字划掉的是官方同口径价格；比官方贵或持平时现价标橙。鼠标悬停能看到这行价格的完整推导（含美元价、汇率、套餐折算），最后的「价格来源」说明它来自官方计费页、OpenRouter 基准价、站上公示，还是套餐换算。</p>
+        <p class="note">每个价格格左边是这站的到手价，右边灰字划掉的是官方同口径价格；比官方贵或持平时现价标橙。首页点「计费细节」即可看说明；高级表中可以悬停查看价格推导（含美元价、汇率、套餐折算），最后的「价格来源」说明它来自官方计费页、OpenRouter 基准价、站上公示，还是套餐换算。</p>
         <ul>
           <li><b>峰谷价</b>：DeepSeek 官方有峰谷，表里统一按谷价算，峰价是谷价的 2 倍，这类行的输入/输出格下方有橙色小字「峰价 ×2」。</li>
           <li><b>订阅制</b>的站按「用满额度」折算，价格看起来低，实际成本取决于用了多少。</li>
-          <li><b>充值赠送</b>（充 50 送 30）不计入单价，只写在站点备注里；缓存读价单独一列，缓存写价按输入价的 1.25 倍估算。</li>
+          <li><b>充值赠送</b>（充 50 送 30）不计入单价，只写在站点备注里；缓存读价单独一列，首页示例不包含缓存写入费用。</li>
         </ul>
       </div>
     </details>
@@ -191,7 +223,7 @@ ${css}
         <ul>
           <li>价格必须可回溯：给出 <code>pricing_url</code> 或截图来源。</li>
           <li>有推广链接就必须写 <code>"disclosure": true</code>，构建设置了硬校验。</li>
-          <li>排序只按折算后的到手价，不按返佣比例，也不接受付费买榜位。</li>
+          <li>排序不按返佣比例，也不接受付费买榜位。</li>
         </ul>
       </div>
     </details>
@@ -207,6 +239,7 @@ ${css}
 <script>window.__DATA__ = ${data};</script>
 <script>
 ${clientJs}
+${compareJs}
 </script>
 </body>
 </html>

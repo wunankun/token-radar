@@ -61,7 +61,9 @@ export function buildOfficialIndex(official) {
       index.set(modelId, {
         provider: p.id,
         provider_name: p.name,
-        pricing_url: p.pricing_url,
+        pricing_url: price.source === 'openrouter' && /^[a-z0-9_.-]+\/[a-z0-9_.:-]+$/i.test(price.openrouter_id || '')
+          ? `https://openrouter.ai/${price.openrouter_id}`
+          : p.pricing_url,
         verified_at: p.verified_at ?? null,
         usd: {
           input: num(price.input),
@@ -226,6 +228,10 @@ export function normalizeEntry({ station, modelId, model, stationModel, official
         billing_label: station.kind === 'official' ? null : (station.billing?.method || '按量付费'),
         price_source_label: station.price_source_label ?? null,
         note: station.note ?? null,
+        subscription: station.subscription ?? null,
+        billing_measured_at: stationModel?.billing_measured_at ?? null,
+        pricing_mode: station.pricing_mode ?? null,
+        price_updated_at: station.price_updated_at ?? null,
       },
       model: { id: modelId, label: model.label, vendor: model.vendor, context: model.context ?? null },
       mode,
@@ -258,7 +264,12 @@ export function normalizeEntry({ station, modelId, model, stationModel, official
       health: health || null,
       note: stationModel?.note ?? null,
       peak: stationModel?.peak || ((mode === 'official' || mode === 'multiplier') && official?.peak ? official.peak : null),
-      pricing_url: official?.pricing_url ?? station.pricing_url ?? station.homepage ?? null,
+      pricing_url: mode === 'official'
+        ? official?.pricing_url ?? station.pricing_url ?? station.homepage ?? null
+        : station.pricing_url ?? station.homepage ?? null,
+      peak_cny: stationModel?.peak
+        ? scaleObj(stationModel.peak, billing * (usdPriced ? moneyPerUsd : 1))
+        : (mode === 'official' && official?.peak ? scaleObj(official.peak, fx * billing) : null),
     },
   };
 }

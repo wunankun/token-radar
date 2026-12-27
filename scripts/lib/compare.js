@@ -1,0 +1,164 @@
+/* Token Radar: model-first cost comparison; no third-party runtime. */
+(function () {
+  'use strict';
+  const data = window.__DATA__;
+  const byId = id => document.getElementById(id);
+  if (!data || !byId('quick-compare')) return;
+  const rows = data.rows.filter(r => !r.station.demo);
+  const models = [...new Map(rows.map(r => [r.model.id, r.model])).values()]
+    .sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'));
+  const quick = ['claude-sonnet-5-5', 'gpt-6.2-sol', 'deepseek-flash', 'kimi-k3-1-pro']
+    .map(id => models.find(m => m.id === id)).filter(Boolean);
+  const model = byId('qc-model'), query = byId('qc-search');
+  const input = byId('qc-input'), output = byId('qc-output');
+  const status = byId('qc-status'), results = byId('qc-results');
+  let selected = quick[0]?.id || models[0]?.id || '';
+  let mode = 'payg';
+  let inputError = false;
+  const numeric = n => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+  const format = (n, digits = 4) => new Intl.NumberFormat('zh-CN', { maximumFractionDigits: digits }).format(n);
+  const total = n => numeric(n) && n >= 0.01 ? '¥' + new Intl.NumberFormat('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) : price(n);
+  const price = n => numeric(n) ? '¥' + (n > 0 && n < 0.0001 ? n.toPrecision(3) : format(n)) : '未公布';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const link = (url, label, sponsored = false) => {
+    if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) return '';
+    return '<a href="' + esc(url) + '" target="_blank" rel="' + (sponsored ? 'sponsored nofollow noopener' : 'noopener') + '">' + esc(label) + '</a>';
+  };
+  const official = r => r.station.kind === 'official';
+  const subscription = r => Boolean(r.station.subscription || /订阅/.test(r.station.billing_label || ''));
+  const market = r => Boolean(r.station.pricing_mode === 'marketplace');
+  // A manually copied public price or an API probe is not a measured debit.
+  const measured = r => Boolean(r.station.billing_measured_at && r.billing_source === 'manual'
+    && !r.station.risk_flags?.includes('unverified'));
+  const conditional = r => Boolean(r.peak || r.group?.name || r.station.id === 'cczz2-xyz'
+    || /限时|专用|特惠|限分组/.test(r.note || ''));
+  const estimate = (rate, qty) => rate && numeric(rate.input) && numeric(rate.output)
+    ? (rate.input * qty.input + rate.output * qty.output) / 100 : null;
+  const amount = (el, fallback) => {
+    const n = el.valueAsNumber;
+    if (!el.validity.valid || !numeric(n)) {
+      inputError = true;
+      return fallback;
+    }
+    return n;
+  };
+  function rates(r) {
+    const p = r.effective || {};
+    const peak = r.peak_cny || {};
+    return '<dl class="qc-rates">' + [['输入', 'input'], ['输出', 'output'], ['缓存命中', 'cache_read']]
+      .map(([name, key]) => '<div><dt>' + name + '</dt><dd>' + price(p[key])
+        + (numeric(peak[key]) ? '<small>峰时 ' + price(peak[key]) + '</small>' : '') + '</dd></div>').join('') + '</dl>';
+  }
+  function conditions(r) {
+    const items = [];
+    if (r.station.id === 'cczz2-xyz') items.push('仅国模组');
+    if (r.peak) items.push('有峰谷价，低价是谷时价');
+    if (r.group?.name && r.station.id !== 'cczz2-xyz') items.push('分组：' + r.group.name);
+    if (/≤500K/.test(r.note || '')) items.push('适用单轮输入 ≤500K');
+    if (r.peak && !r.peak_cny) items.push('峰时数值请以价目页为准');
+    if (market(r)) items.push('报价随卖家变化');
+    return items.length ? '<p class="qc-condition">' + esc(items.join('；')) + '</p>' : '';
+  }
+  function card(r, qty) {
+    const plan = r.station.subscription;
+    const effective = estimate(r.effective, qty);
+    const peak = estimate(r.peak_cny, qty);
+    const evidence = official(r) ? (r.price_source === 'reference' ? 'OpenRouter 参考价' : '官方直购价')
+      : measured(r) ? '有扣费记录' : subscription(r) ? '套餐折算，未实测'
+        : r.price_source === 'auto' ? '自动抓取，未实测' : '公开报价，未实测';
+    const source = link(r.pricing_url, '查看价格来源');
+    const toSite = link(r.station.affiliate_url || r.station.homepage, r.station.affiliate_url ? '访问站点（推广链接）' : '访问站点', Boolean(r.station.affiliate_url));
+    const note = [r.note, r.station.note].filter(Boolean).map(s => '<p>' + esc(s) + '</p>').join('');
+    const calc = r.station.price_updated_at ? '报价记录于 ' + esc(r.station.price_updated_at) : '';
+    const fee = plan && numeric(plan.usd_per_month) ? 'US$' + format(plan.usd_per_month, 2) : '见套餐价目';
+    const result = market(r) ? '<strong>以实时成交价为准</strong>'
+      : plan ? '<strong>' + fee + '</strong><span> / 月 · ' + esc(plan.plan || '订阅') + '</span>'
+      : '<strong>' + total(effective) + '</strong><span> / 示例用量' + (r.peak ? '（谷时）' : '') + '</span>';
+    return '<article class="qc-card' + (official(r) ? ' qc-official' : '') + '"><div class="qc-cardhead"><h3>'
+      + esc(r.station.name) + '</h3><span class="qc-badge' + (measured(r) ? ' qc-measured' : '') + '">' + evidence
+      + '</span></div><p class="qc-total">' + result + '</p>'
+      + (numeric(peak) && !plan ? '<p class="qc-hint">同样用量，峰时约 ' + total(peak) + '</p>' : '')
+      + (plan ? '<p class="qc-hint">以下单价按用满额度折算，不是按量成交价。</p>' : '')
+      + (plan?.allowance_note ? '<p class="qc-allowance">' + esc(plan.allowance_note) + '</p>' : '')
+      + conditions(r) + (market(r) ? '' : '<p class="qc-rateunit">人民币 / 百万 token</p>' + rates(r))
+      + '<div class="qc-links">' + [source, toSite].filter(Boolean).join(' · ') + '</div>'
+      + '<details><summary>计费细节</summary>' + note + (calc ? '<p>' + calc + '</p>' : '')
+      + (r.recharge ? '<p>充值活动未计入示例估价。</p>' : '')
+      + (!official(r) && !plan ? '<p>最低充值和支付条件，以站点结账页为准。</p>' : '')
+      + '</details></article>';
+  }
+  function reference(r, qty) {
+    const kind = r.price_source === 'reference' ? 'OpenRouter 参考价' : '官方直购价';
+    const peak = estimate(r.peak_cny, qty);
+    return '<div class="qc-ref"><span>' + kind + (r.peak ? '（谷时）' : '')
+      + ' <strong>' + total(estimate(r.effective, qty)) + '</strong> / 示例用量'
+      + (numeric(peak) ? '；峰时 ' + total(peak) : '') + '</span>'
+      + link(r.pricing_url, '查看参考价来源') + '</div>';
+  }
+  const group = (title, entries, qty, empty) => !entries.length && !empty ? '' :
+    '<section class="qc-section"><h3>' + title + '</h3>' + (entries.length
+      ? '<div class="qc-grid">' + entries.map(r => card(r, qty)).join('') + '</div>'
+      : '<p class="qc-empty">' + empty + '</p>') + '</section>';
+  function options() {
+    const q = query.value.trim().toLowerCase();
+    const matches = models.filter(m => q.split(/\s+/).every(term => (m.id + ' ' + m.label + ' ' + m.vendor).toLowerCase().includes(term)));
+    const keep = matches.some(m => m.id === selected);
+    if (!keep) selected = matches[0]?.id || '';
+    model.replaceChildren(...matches.map(m => new Option(m.label, m.id)));
+    model.disabled = !matches.length;
+    model.value = selected;
+    render();
+  }
+  function render() {
+    inputError = false;
+    const qty = { input: amount(input, 70), output: amount(output, 30) };
+    byId('qc-usage-summary').textContent = '示例用量：' + format(qty.input) + ' 万输入 + ' + format(qty.output) + ' 万输出';
+    byId('qc-usage').hidden = mode !== 'payg';
+    for (const b of byId('qc-tabs').querySelectorAll('button')) {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+    }
+    byId('qc-shortcuts').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.model === selected)));
+    const matching = rows.filter(r => r.model.id === selected);
+    const chosen = models.find(m => m.id === selected);
+    if (!chosen) {
+      status.textContent = '没找到这个型号。可缩短关键词，或在高级数据里查完整目录。';
+      results.replaceChildren();
+      return;
+    }
+    const fixed = matching.filter(r => !official(r) && !subscription(r) && !market(r));
+    const sorted = rr => [...rr].sort((a, b) => (estimate(a.effective, qty) ?? Infinity) - (estimate(b.effective, qty) ?? Infinity)
+      || a.station.name.localeCompare(b.station.name, 'zh-CN'));
+    if (mode === 'subscription') {
+      status.textContent = chosen.label + ' · 只看订阅套餐，不参与按量排序。';
+      results.innerHTML = group('订阅套餐', matching.filter(subscription), qty, '暂未收录这个型号的订阅套餐。');
+      return;
+    }
+    status.textContent = chosen.label + ' · 人民币估算，不是账单。'
+      + (!fixed.some(measured) ? ' 本型号暂无中转站扣费实测。' : '')
+      + (inputError ? ' 有一栏用量无效，暂按默认值估算。' : '');
+    results.innerHTML = matching.filter(official).map(r => reference(r, qty)).join('')
+      + group('扣费记录已核对', sorted(fixed.filter(r => measured(r) && !conditional(r))), qty)
+      + group('按公开报价排序', sorted(fixed.filter(r => !measured(r) && !conditional(r))), qty,
+        fixed.some(conditional) ? '这个型号暂无可直接对比的普通报价；请看下方有条件报价。' : '暂未收录这个型号的普通按量报价。')
+      + group('有条件的报价 · 不参与上方排序', fixed.filter(conditional), qty)
+      + group('浮动报价 · 不参与排序', matching.filter(market), qty);
+  }
+  byId('qc-shortcuts').replaceChildren(...quick.map(m => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.model = m.id;
+    b.textContent = m.label;
+    b.addEventListener('click', () => { query.value = ''; selected = m.id; options(); });
+    return b;
+  }));
+  query.addEventListener('input', options);
+  model.addEventListener('change', () => { selected = model.value; render(); });
+  input.addEventListener('input', render);
+  output.addEventListener('input', render);
+  byId('qc-reset').addEventListener('click', () => { input.value = 70; output.value = 30; render(); });
+  byId('qc-tabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-mode]');
+    if (b) { mode = b.dataset.mode; render(); }
+  });
+  options();
+})();

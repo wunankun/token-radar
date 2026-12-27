@@ -147,57 +147,6 @@
     return html;
   }
 
-  /* ---------- KPI ---------- */
-  function renderKpis() {
-    var c = meta.counts || {};
-    var best = null;
-    rows.forEach(function (r) {
-      if (r.station.demo || r.station.kind === 'official') return;
-      var v = view(r);
-      if (v.disc == null) return;
-      if (!best || v.disc > best.disc) best = { disc: v.disc, station: r.station.name, model: r.model.label };
-    });
-    var bestDemoOnly = false;
-    var autoRows = rows.filter(function (r) { return r.price_source === 'auto'; });
-    var autoStations = {};
-    autoRows.forEach(function (r) { autoStations[r.station.id] = 1; });
-    var autoSt = Object.keys(autoStations).length;
-    var aff = rows.filter(function (r) { return r.station.affiliate_url && !r.station.demo; }).length;
-
-    var cards = [
-      {
-        k: '在录规模', v: String(c.stations || 0), small: '个站点',
-        s: (c.models || 0) + ' 个模型 · ' + (c.rows || 0) + ' 行价格'
-      },
-      {
-        k: '最高优惠力度', accent: true,
-        v: best && best.disc != null ? discText(best.disc) : '—',
-        s: best
-          ? (bestDemoOnly ? '演示：' : '') + esc(best.station) + ' · ' + esc(best.model)
-          : '录入真实中转站后自动计算'
-      },
-      {
-        k: '汇率 USD→CNY', v: String((meta.fx && meta.fx.usd_cny) || '—'),
-        s: (meta.fx && meta.fx.source ? '抓自 ' + esc(meta.fx.source) + ' · ' + esc(meta.fx.as_of || '') : '手工维护') +
-        (state.currency === 'usd' ? ' · 美元口径按此把人民币实付折成美元' : ' · 人民币口径就是实付')
-      },
-      {
-        k: '推广链接', v: String(aff), small: '行',
-        s: autoSt
-          ? ('另有 ' + autoSt + ' 个站自动抓取，' + autoRows.length + ' 行待核验')
-          : '全部为人工核验价格'
-      }
-    ];
-
-    $('#kpis').innerHTML = cards.map(function (card) {
-      return '<div class="kpi' + (card.accent ? ' accent' : '') + '">' +
-        '<div class="k">' + card.k + '</div>' +
-        '<div class="v">' + card.v + (card.small ? '<small>' + card.small + '</small>' : '') + '</div>' +
-        '<div class="s">' + card.s + '</div>' +
-        '</div>';
-    }).join('');
-  }
-
   /* ---------- 筛选 + 排序 ---------- */
   function filtered() {
     var q = state.q.trim().toLowerCase();
@@ -258,7 +207,7 @@
     else if (r.price_source === 'reference') label = 'OpenRouter 基准价';
     else if (r.station.kind === 'official' || r.price_source === 'official') label = '官方计费页';
     else if (r.price_source === 'auto') label = '<span class="auto">自动抓取</span>';
-    else label = '人工核验';
+    else label = '人工录入（未实测）';
     return '<span class="src" title="' + esc(tip) + '">' + label + '</span>';
   }
 
@@ -315,7 +264,6 @@
     renderPager(list.length, pages, start, slice.length);
     renderUnits();
     renderSeg();
-    renderKpis();
   }
 
   /* ---------- 分页 ---------- */
@@ -638,7 +586,6 @@
   }
 
   function init() {
-    renderKpis();
 
     rows.forEach(function (r) {
       if (!MODELS[r.model.id]) {

@@ -391,7 +391,7 @@ console.log(
 if (meta.catalog) console.log(`  全站模型目录：${meta.catalog.count} 个模型（被 ≥${meta.catalog.threshold} 家站收录，共 ${meta.catalog.stations} 家站）`);
 if (skipped.length) console.log(`  已停更（不上榜）：${skipped.join('、')}`);
 console.log(`  官方基准 ${meta.counts.official_rows} 行，演示 ${meta.counts.demo_rows} 行，带推广链接 ${meta.counts.with_affiliate} 行`);
-if (best) console.log(`  当前最优惠：${best.station.name} · ${best.model.label} · 便宜 ${(best.discount * 100).toFixed(1)}%`);
+if (best) console.log(`  旧口径折算示例（非实扣排名）：${best.station.name} · ${best.model.label} · 便宜 ${(best.discount * 100).toFixed(1)}%`);
 
 if (warnings.length) {
   console.log(`\n⚠️  ${warnings.length} 条 warning`);
