@@ -1,0 +1,23 @@
+{
+  "id": "icodeeasy-ai",
+  "name": "I Code Easy",
+  "kind": "aggregator",
+  "homepage": "https://icodeeasy.ai/",
+  "pricing_url": "https://icodeeasy.ai/pricing/",
+  "first_seen": "2026-12-25",
+  "price_updated_at": "2026-12-27",
+  "status": "active",
+  "price_source_label": "公开报价（未实测）",
+  "risk_flags": ["unverified"],
+  "note": "人民币元/百万 tokens，直接记录站方公开价，不用倍率，不计充值优惠。公开价目与机读接口 https://icodeeasy.ai/api/public/model-pricing 交叉核对可匹配条目；未充值、未调用，不代表实扣或线路验真。最低充值及支付条件以结账页为准。申请记录：https://github.com/wunankun/token-radar/issues/1",
+  "models": {
+    "claude-sonnet-5-5": {"mode":"absolute","input":4.5,"output":22.5,"cache_read":0.45,"note":"站方公开人民币报价；另列 5 分钟缓存写入 ¥5.625/M，未纳入混合价"},
+    "claude-opus-5-5": {"mode":"absolute","input":6,"output":30,"cache_read":0.3,"note":"站方公开人民币报价；另列 5 分钟缓存写入 ¥7.5/M，未纳入混合价"},
+    "gpt-6.2-sol": {"mode":"absolute","input":0.8,"output":4,"cache_read":0.1,"note":"站方公开人民币报价（站内标价适用输入 ≤500K）；混合价比较不含缓存"},
+    "gpt-6.1-sol": {"mode":"absolute","input":0.6,"output":3,"cache_read":0.08,"note":"站方公开人民币报价（站内标价适用输入 ≤500K）；混合价比较不含缓存"},
+    "gpt-6.1-terra": {"mode":"absolute","input":0.4,"output":2,"cache_read":0.05,"note":"站方公开人民币报价（站内标价适用输入 ≤500K）；混合价比较不含缓存"},
+    "deepseek-flash": {"mode":"absolute","input":0.6,"output":2.4,"cache_read":0.015,"peak":{"input":1.2,"output":4.8,"cache_read":0.03},"note":"站方 ID deepseek-v4.1-flash，未确认为 1214；表内谷价，工作日 09:00–12:00、14:00–18:00（UTC+8，法定节假日除外）峰价 2 倍"},
+    "kimi-k3-1-pro": {"mode":"absolute","input":3,"output":14,"cache_read":0.3,"note":"站方 ID k3.1-pro，非 Highspeed"},
+    "qwen4-max": {"mode":"absolute","input":10,"output":30,"cache_read":0.5,"note":"站方公开人民币报价；另列缓存写入 ¥12.5/M，未纳入混合价"}
+  }
+}
