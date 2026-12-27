@@ -1,0 +1,66 @@
+{
+  "id": "cczz2-xyz",
+  "name": "常在AI",
+  "kind": "aggregator",
+  "homepage": "https://cczz2.xyz/",
+  "pricing_url": "https://cczz2.xyz/blog/changzai-ai-kimi-glm-qwen/",
+  "first_seen": "2026-12-26",
+  "price_updated_at": "2026-12-27",
+  "status": "active",
+  "price_source_label": "国模组公开价（未实测）",
+  "risk_flags": [
+    "unverified"
+  ],
+  "note": "仅录国模组：站方人民币展示价 ×0.3，依据 https://cczz2.xyz/user/pricing.json 的 group_id 81 及站方国模分组文档。创建 Key 时需选该组；其他组、特惠和部署通道不参与这些报价。未登录、未充值、未调用；不代表实扣或线路验真。",
+  "models": {
+    "kimi-k3": {
+      "mode": "absolute",
+      "input": 6,
+      "output": 30,
+      "cache_read": 0.6,
+      "note": "国模组（0.3×），站方人民币展示价 20/100 元/M（输入/输出）×0.3；站方 ID kimi-k3"
+    },
+    "kimi-k3-1-pro": {
+      "mode": "absolute",
+      "input": 3.9,
+      "output": 20.4,
+      "cache_read": 0.39,
+      "note": "国模组（0.3×），站方人民币展示价 13/68 元/M（输入/输出）×0.3；站方 ID kimi-k3.1-pro"
+    },
+    "kimi-k2-7-code": {
+      "mode": "absolute",
+      "input": 1.95,
+      "output": 8.1,
+      "cache_read": 0.39,
+      "note": "国模组（0.3×），站方人民币展示价 6.5/27 元/M（输入/输出）×0.3；站方 ID kimi-k2.7-code"
+    },
+    "glm-5-3": {
+      "mode": "absolute",
+      "input": 2.4,
+      "output": 8.4,
+      "cache_read": 0.6,
+      "note": "国模组（0.3×），站方人民币展示价 8/28 元/M（输入/输出）×0.3；站方 ID glm-5.3"
+    },
+    "glm-5-3-flash": {
+      "mode": "absolute",
+      "input": 0.24,
+      "output": 0.84,
+      "cache_read": 0.069,
+      "note": "国模组（0.3×），站方人民币展示价 0.8/2.8 元/M（输入/输出）×0.3；站方 ID glm-5.3-flash"
+    },
+    "glm-5-2": {
+      "mode": "absolute",
+      "input": 2.4,
+      "output": 8.4,
+      "cache_read": 0.6,
+      "note": "国模组（0.3×），站方人民币展示价 8/28 元/M（输入/输出）×0.3；站方 ID glm-5.2"
+    },
+    "qwen3-8-max": {
+      "mode": "absolute",
+      "input": 3.6,
+      "output": 10.8,
+      "cache_read": 0.45,
+      "note": "国模组（0.3×），站方人民币展示价 12/36 元/M（输入/输出）×0.3；站方 ID qwen3.8-max"
+    }
+  }
+}
