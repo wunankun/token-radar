@@ -85,16 +85,21 @@ ${css}
     <section class="qc-controls" aria-labelledby="qc-heading">
       <h2 id="qc-heading">你想用哪个模型？</h2>
       <label for="qc-search">搜索模型名或型号</label>
-      <input id="qc-search" type="search" placeholder="例如 Claude Sonnet 5.5、GPT-6.2 Sol" autocomplete="off" aria-controls="qc-model">
+      <input id="qc-search" type="search" placeholder="例如 Claude Sonnet 5.6、GPT-6.3 Astra" autocomplete="off" aria-controls="qc-model">
       <div id="qc-shortcuts" class="qc-shortcuts" aria-label="常用型号"></div>
       <label for="qc-model" class="qc-model-label">选择要比较的型号</label>
       <select id="qc-model"></select>
     </section>
     <noscript>请启用 JavaScript 查看价格和用量估算。</noscript>
-    <div id="qc-tabs" class="qc-tabs" role="group" aria-label="计费方式">
-      <button type="button" data-mode="payg" aria-pressed="true">按量付费</button>
-      <button type="button" data-mode="subscription" aria-pressed="false">订阅套餐</button>
+    <div class="qc-actions">
+      <div id="qc-tabs" class="qc-tabs" role="group" aria-label="计费方式">
+        <button type="button" data-mode="payg" aria-pressed="true">按量付费</button>
+        <button type="button" data-mode="subscription" aria-pressed="false">订阅套餐</button>
+      </div>
+      <button id="qc-share" class="qc-share" type="button" disabled>复制比价链接</button>
     </div>
+    <input id="qc-share-fallback" class="qc-share-fallback" aria-label="比价链接，可手动复制" type="url" readonly hidden>
+    <p id="qc-share-status" class="qc-hint" role="status" hidden></p>
     <details id="qc-usage" class="qc-usage">
       <summary id="qc-usage-summary">示例用量：70 万输入 + 30 万输出</summary>
       <div class="qc-inputs">
@@ -231,7 +236,7 @@ ${css}
 
   <footer class="bottom">
     <span>数据来自各站公开页面与公开 API，仅供参考，下单前请自行核对。</span>
-    <span><a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">源码 / 数据</a></span>
+    <span><a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">如果有用，欢迎在 GitHub 点 Star</a></span>
     <span>构建于 ${esc(fmtTime(meta.generated_at))}</span>
   </footer>
 </div>

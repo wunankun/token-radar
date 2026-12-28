@@ -325,7 +325,11 @@ td.op { white-space: nowrap; color: var(--muted); font-size: 12.5px; }
 .qc-shortcuts, .qc-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
 .qc-shortcuts { margin: 3px 0 6px; }
 .qc-shortcuts button { font-size: 13px; }
-.qc-tabs { margin: 18px 0 12px; }
+.qc-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; margin: 18px 0 12px; }
+.qc-share { border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink-2); padding: 8px 12px; cursor: pointer; }
+.qc-share:hover { color: var(--ink); }
+.qc-share:disabled { opacity: .5; cursor: default; }
+.qc-share-fallback { width: 100%; margin-bottom: 8px; }
 .qc button[aria-pressed="true"] { background: var(--accent-soft); color: #115e59; border-color: var(--accent); font-weight: 650; }
 .qc-hint, .qc-allowance { color: var(--ink-2); font-size: 13px; margin: 6px 0 10px; }
 .qc-usage { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -371,5 +375,5 @@ td.op { white-space: nowrap; color: var(--muted); font-size: 12.5px; }
   .qc-controls { gap: 6px; }
   .qc-controls h2 { margin-bottom: 2px; font-size: 18px; }
   .qc-model-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .qc-tabs { margin: 11px 0 8px; }
+  .qc-actions { margin: 11px 0 8px; }
 }

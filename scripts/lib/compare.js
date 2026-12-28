@@ -7,7 +7,7 @@
   const rows = data.rows.filter(r => !r.station.demo);
   const models = [...new Map(rows.map(r => [r.model.id, r.model])).values()]
     .sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'));
-  const quick = ['claude-sonnet-5-5', 'gpt-6.3-astra', 'deepseek-flash', 'kimi-k3-1-pro']
+  const quick = ['claude-sonnet-5-6', 'gpt-6.3-astra', 'deepseek-flash', 'kimi-k3-1-pro']
     .map(id => models.find(m => m.id === id)).filter(Boolean);
   const model = byId('qc-model'), query = byId('qc-search');
   const input = byId('qc-input'), output = byId('qc-output');
@@ -15,6 +15,20 @@
   let selected = quick[0]?.id || models[0]?.id || '';
   let mode = 'payg';
   let inputError = false;
+  const share = byId('qc-share'), fallback = byId('qc-share-fallback'), shareStatus = byId('qc-share-status');
+  const params = new URLSearchParams(window.location.search);
+  const fromLink = params.get('model');
+  if (models.some(m => m.id === fromLink)) {
+    selected = fromLink;
+    if (params.get('mode') === 'subscription') mode = 'subscription';
+    for (const [key, el] of [['in', input], ['out', output]]) {
+      const value = params.get(key);
+      if (value && /^\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(value)) {
+        const n = Number(value);
+        if (Number.isFinite(n) && n >= 0 && n <= Number(el.max)) el.value = n;
+      }
+    }
+  }
   const numeric = n => typeof n === 'number' && Number.isFinite(n) && n >= 0;
   const format = (n, digits = 4) => new Intl.NumberFormat('zh-CN', { maximumFractionDigits: digits }).format(n);
   const total = n => numeric(n) && n >= 0.01 ? '¥' + new Intl.NumberFormat('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) : price(n);
@@ -31,7 +45,7 @@
   const measured = r => Boolean(r.station.billing_measured_at && r.billing_source === 'manual'
     && !r.station.risk_flags?.includes('unverified'));
   const conditional = r => Boolean(r.peak || r.group?.name || r.station.id === 'cczz2-xyz'
-    || /限时|专用|特惠|限分组/.test(r.note || ''));
+    || /适用单轮输入|限时|专用|特惠|限分组/.test(r.note || ''));
   const estimate = (rate, qty) => rate && numeric(rate.input) && numeric(rate.output)
     ? (rate.input * qty.input + rate.output * qty.output) / 100 : null;
   const amount = (el, fallback) => {
@@ -126,6 +140,8 @@
     byId('qc-shortcuts').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.model === selected)));
     const matching = rows.filter(r => r.model.id === selected);
     const chosen = models.find(m => m.id === selected);
+    share.disabled = !chosen;
+    shareStatus.hidden = fallback.hidden = true;
     if (!chosen) {
       status.textContent = '没找到这个型号。可缩短关键词，或在高级数据里查完整目录。';
       results.replaceChildren();
@@ -165,6 +181,31 @@
   byId('qc-tabs').addEventListener('click', e => {
     const b = e.target.closest('button[data-mode]');
     if (b) { mode = b.dataset.mode; render(); }
+  });
+  share.addEventListener('click', async () => {
+    const url = new URL(window.location.pathname, window.location.origin);
+    url.searchParams.set('model', selected);
+    if (mode === 'subscription') url.searchParams.set('mode', mode);
+    if (mode === 'payg') {
+      const values = [['in', input, 70], ['out', output, 30]];
+      for (const [key, el, initial] of values) {
+        const n = el.valueAsNumber;
+        if (el.validity.valid && numeric(n) && n !== initial) url.searchParams.set(key, n);
+      }
+    }
+    const value = url.toString();
+    try {
+      await navigator.clipboard.writeText(value);
+      fallback.hidden = true;
+      shareStatus.textContent = '比价链接已复制。';
+    } catch {
+      fallback.value = value;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+      shareStatus.textContent = '浏览器未能自动复制，请复制选中的链接。';
+    }
+    shareStatus.hidden = false;
   });
   options();
 })();
