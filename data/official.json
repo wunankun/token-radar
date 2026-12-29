@@ -435,10 +435,46 @@
       "currency": "USD",
       "verified_at": "2026-11-27",
       "models": {
+        "gemini-4-carbon": {
+          "input": 4,
+          "output": 20,
+          "cache_read": 0.2,
+          "source": "official",
+          "pricing_url": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+          "verified_at": "2026-12-29",
+          "note": "Google Gemini Developer API Standard；输出包含思考 token。缓存读取另计，未计工具调用或其他服务档。"
+        },
+        "gemini-4-neon": {
+          "input": 3,
+          "output": 15,
+          "cache_read": 0.15,
+          "source": "official",
+          "pricing_url": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
+          "verified_at": "2026-12-29",
+          "note": "Google Gemini Developer API Standard；输出包含思考 token。缓存读取另计，未计工具调用或其他服务档。"
+        },
+        "gemini-helium": {
+          "input": 1.5,
+          "output": 7.5,
+          "cache_read": 0.075,
+          "source": "official",
+          "pricing_url": "https://aistudio.google.com/docs/pricing#gemini-helium",
+          "verified_at": "2026-12-29",
+          "note": "Google Gemini Developer API Standard；输出包含思考 token。缓存读取另计，未计工具调用或其他服务档。"
+        },
+        "gemini-4-hydrogen": {
+          "input": 1.5,
+          "output": 7.5,
+          "cache_read": 0.075,
+          "source": "official",
+          "pricing_url": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+          "verified_at": "2026-12-29",
+          "note": "Google Gemini Developer API Standard；输出包含思考 token。缓存读取另计，未计工具调用或其他服务档。"
+        },
         "gemini-4-argon": {
           "input": 2,
           "output": 10,
-          "note": "OpenRouter 挂牌价（google/gemini-4-argon）。",
+          "note": "历史 OpenRouter 挂牌价（google/gemini-4-argon），不是当前 Google 官方计费；Google 已退役 Argon，请比较 Gemini 4 Carbon。",
           "source": "openrouter",
           "openrouter_id": "google/gemini-4-argon",
           "cache_read": 0.1

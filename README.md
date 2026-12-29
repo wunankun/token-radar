@@ -1,8 +1,8 @@
-# Token 雷达 · AI 中转站 × 官方 价格排行
+# Token Radar · 按模型比 AI API 价格
 
 按模型比较 AI 中转站与官方 API 的价格。首页用你的输入、输出用量估算人民币成本；按量报价与订阅套餐分开看，价格来源和适用条件可以逐条核对。**估算不是账单，公开报价也不等于实测扣费。**
 
-**在线站：<https://wunankun.github.io/token-radar/>** ｜ 仓库：<https://github.com/wunankun/token-radar>
+**在线站：<https://wunankun.github.io/token-radar/>** ｜ [直接看 Astra 比价](https://wunankun.github.io/token-radar/?model=gpt-6.3-astra) ｜ 仓库：<https://github.com/wunankun/token-radar>
 
 ![Token Radar 首页：按模型与用量比较价格](docs/preview.png)
 
@@ -10,13 +10,17 @@
 
 1. **选模型**：用首页的「快速比价」，输入模型名或 API ID。比如搜 `Astra6.3`、`GPT 6.3 Astra` 或 `gpt-6.3-astra`。
 2. **填用量**：默认示例是 70 万输入 + 30 万输出，可以改成自己的用量。估算 = 输入用量 × 输入单价 + 输出用量 × 输出单价；单价按人民币 / 百万 token 展示。估算不扣缓存优惠，也不计充值赠送。
-3. **看可比报价**：顶部先给官方直购或 OpenRouter 参考价。已有扣费记录与未实测公开报价分开；特定分组、峰谷价和浮动报价不混入普通按量排序。点「查看价格来源」或「计费细节」核对条件。推广入口另有标记，不影响排序。
+3. **看可比报价**：顶部先给官方直购或 OpenRouter 参考价。已有扣费记录与未实测公开报价分开；特定分组、峰谷价、有单次输入上限的报价和浮动报价不混入普通按量排序。点「查看价格来源」或「计费细节」核对条件。推广入口另有标记，不影响排序。
 4. **分享这次比价**：点「复制比价链接」。对方打开后直接看到同一型号、按量或订阅视图，以及按量视图的示例用量。试试 [GPT-6.3 Astra](https://wunankun.github.io/token-radar/?model=gpt-6.3-astra)；链接保存的是筛选条件，不冻结报价。
 5. **查订阅或明细**：切到「订阅套餐」看月费、额度和用满后的单价折算，不与按量成交价混排；展开「高级数据」可看完整表格、模型目录、原始排序和币种切换。
 
 > GPT-6.3 Astra 已收录 OpenAI 官方标准档：每百万 token 输入 $8、输出 $40、缓存读取 $0.40。单次请求输入超过 272,000 token 时，整次请求按长上下文计价。首页的示例用量是多次请求的合计，不用于判断每次请求是否跨档。见 [OpenAI 模型文档](https://developers.openai.com/api/docs/models/gpt-6.3-astra)。
 
 I Code Easy 的 Astra 报价每百万 token 输入 ¥2.40、输出 ¥12、缓存读取 ¥0.15，供应商注明单轮输入 ≤500,000 token；属于有条件公开报价，未实测扣费。Claude Sonnet 5.6、Opus 5.6 已收录 Anthropic 官方标准价与 I Code Easy 公开人民币报价，5.5 仍可搜索比较。
+
+例如，[GPT-6.2 Sol](https://wunankun.github.io/token-radar/?model=gpt-6.2-sol) 的 I Code Easy 报价有单次输入 ≤500K 限制，显示在「有条件的报价」，不参与上方普通排序。这个上限看每次请求，和示例用量的总和不是一回事。
+
+Gemini 官方 Standard 价已补齐：[Gemini 4 Carbon](https://wunankun.github.io/token-radar/?model=gemini-4-carbon)、Gemini 4 Neon、Gemini 4 Hydrogen 和 Gemini Helium（API ID 是 `gemini-helium`）。这四个型号的估算不混用批处理、邀请制折扣或 Google AI 订阅。Gemini 4 Argon 保留原 ID 与历史参考价。
 
 ## 价格是怎么折算的
 

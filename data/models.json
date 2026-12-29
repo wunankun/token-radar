@@ -606,10 +606,42 @@
       "gpt-5-6-luna"
     ]
   },
-  "gemini-4-argon": {
-    "label": "Gemini 4 Argon",
+  "gemini-4-carbon": {
+    "label": "Gemini 4 Carbon",
     "vendor": "Google",
-    "popularity": 60,
+    "popularity": 89,
+    "context": 1048576,
+    "official": { "provider": "google", "model": "gemini-4-carbon" },
+    "aliases": ["gemini-4-carbon", "google/gemini-4-carbon"]
+  },
+  "gemini-4-neon": {
+    "label": "Gemini 4 Neon",
+    "vendor": "Google",
+    "popularity": 85,
+    "context": 1048576,
+    "official": { "provider": "google", "model": "gemini-4-neon" },
+    "aliases": ["gemini-4-neon", "google/gemini-4-neon"]
+  },
+  "gemini-helium": {
+    "label": "Gemini Helium",
+    "vendor": "Google",
+    "popularity": 84,
+    "context": 1048576,
+    "official": { "provider": "google", "model": "gemini-helium" },
+    "aliases": ["gemini-helium", "google/gemini-helium"]
+  },
+  "gemini-4-hydrogen": {
+    "label": "Gemini 4 Hydrogen",
+    "vendor": "Google",
+    "popularity": 79,
+    "context": 1048576,
+    "official": { "provider": "google", "model": "gemini-4-hydrogen" },
+    "aliases": ["gemini-4-hydrogen", "google/gemini-4-hydrogen"]
+  },
+  "gemini-4-argon": {
+    "label": "Gemini 4 Argon（历史）",
+    "vendor": "Google",
+    "popularity": 25,
     "context": 1048576,
     "official": {
       "provider": "google",

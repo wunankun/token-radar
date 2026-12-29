@@ -44,8 +44,12 @@
   // A manually copied public price or an API probe is not a measured debit.
   const measured = r => Boolean(r.station.billing_measured_at && r.billing_source === 'manual'
     && !r.station.risk_flags?.includes('unverified'));
+  // Keep the visible input restriction and the ranking classifier in sync.
+  const singleInputLimit = r => (r.note || '').match(
+    /(?:适用(?:单轮|单次|单请求)?输入\s*(?:[:：]\s*)?(?:≤|<=|不超过)\s*)(\d[\d,]*(?:\.\d+)?\s*(?:[KM万]|tokens?)?)/i
+  )?.[1]?.trim();
   const conditional = r => Boolean(r.peak || r.group?.name || r.station.id === 'cczz2-xyz'
-    || /适用单轮输入|限时|专用|特惠|限分组/.test(r.note || ''));
+    || singleInputLimit(r) || /适用单轮输入|限时|专用|特惠|限分组/.test(r.note || ''));
   const estimate = (rate, qty) => rate && numeric(rate.input) && numeric(rate.output)
     ? (rate.input * qty.input + rate.output * qty.output) / 100 : null;
   const amount = (el, fallback) => {
@@ -68,7 +72,8 @@
     if (r.station.id === 'cczz2-xyz') items.push('仅国模组');
     if (r.peak) items.push('有峰谷价，低价是谷时价');
     if (r.group?.name && r.station.id !== 'cczz2-xyz') items.push('分组：' + r.group.name);
-    if (/≤500K/.test(r.note || '')) items.push('适用单轮输入 ≤500K');
+    const inputLimit = singleInputLimit(r);
+    if (inputLimit) items.push('适用单轮输入 ≤' + inputLimit);
     if (r.peak && !r.peak_cny) items.push('峰时数值请以价目页为准');
     if (market(r)) items.push('报价随卖家变化');
     return items.length ? '<p class="qc-condition">' + esc(items.join('；')) + '</p>' : '';
