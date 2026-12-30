@@ -2,7 +2,7 @@
 """生成分享卡片 docs/social-card.png（1200×630，用于 og:image）。
 
 依赖：Pillow（python3 -m pip install pillow）。构建时 build.mjs 会把这张图复制到 dist/。
-文案里的数字请跟当前榜单一致，改完重跑一次即可。
+使用不依赖当日最低价、模型数或站点数的文案，避免转发截图误导。
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -43,29 +43,24 @@ d = ImageDraw.Draw(img)
 for i in range(6):
     d.line([(0, i), (W, i)], fill=(30, 58, 95 + i * 12))
 
-# 品牌
-text(d, (72, 76), "Token 雷达", font(78, bold=True))
-text(d, (74, 178), "AI 中转站 × 官方直购 · 到账价排行", font(34), MUTED)
-text(d, (74, 230), "倍率 / 美元计价 / 订阅套餐，统一折算成人民币 / 百万 token", font(24), MUTED)
+# 品牌与定位
+text(d, (72, 52), "Token 雷达", font(44, bold=True), ACCENT)
+text(d, (72, 124), "按模型比 API 价格", font(77, bold=True))
+text(d, (76, 237), "选模型、填用量，对比官方与中转报价", font(34), MUTED)
+text(d, (76, 296), "统一人民币 / 百万 token · 估算不等于账单", font(27), MUTED)
 
-# 主数字
-text(d, (74, 318), "便宜", font(30), MUTED)
-text(d, (146, 300), "90%", font(108, bold=True), WARM)
-text(d, (74, 430), "Command Code · DeepSeek V4.1 Flash · ¥0.10/M", font(30), INK)
+# 强调使用体验而不是承诺折扣
+d.rounded_rectangle((74, 375, 1126, 505), radius=22, fill=(30, 41, 59))
+cols = [("按量 / 订阅", "分开比较"), ("报价条件", "逐条核对"), ("未实测", "明确标记")]
+for i, (big, small) in enumerate(cols):
+    x = 108 + i * 345
+    text(d, (x, 396), big, font(34, bold=True), ACCENT)
+    text(d, (x, 452), small, font(24), MUTED)
+    if i < 2:
+        d.line([(x + 306, 403), (x + 306, 478)], fill=(51, 65, 85), width=2)
 
-# 分隔线
-d.line([(74, 494), (W - 74, 494)], fill=(51, 65, 85))
-
-# 三个小指标
-cols = [("12 家站", "官方 + 中转 + 订阅"), ("45 个模型", "输入 / 输出 / 缓存读"), ("逐条可回溯", "每行标价格来源")]
-x = 74
-for big, small in cols:
-    text(d, (x, 520), big, font(34, bold=True), ACCENT)
-    text(d, (x, 566), small, font(20), MUTED)
-    x += 300
-
-# 底部地址
-text(d, (W - 74, 596), "wunankun.github.io/token-radar", font(20), MUTED, anchor="ra")
+text(d, (76, 563), "wunankun.github.io/token-radar", font(24), INK)
+text(d, (W - 74, 563), "免费开放 · GitHub 开源", font(24), MUTED, anchor="ra")
 
 out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "social-card.png")
 img.save(out, optimize=True)

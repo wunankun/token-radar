@@ -680,5 +680,46 @@
       "hy4-preview",
       "tencent/hy4-preview"
     ]
+  },
+  "glm-5-4": {
+    "label": "GLM-5.4",
+    "vendor": "Zhipu",
+    "popularity": 79,
+    "context": 1000000,
+    "official": {
+      "provider": "zhipu",
+      "model": "glm-5-4"
+    },
+    "aliases": [
+      "glm-5-4",
+      "glm-5.4"
+    ]
+  },
+  "kimi-k3-2-flash": {
+    "label": "Kimi K3.2 Flash",
+    "vendor": "Moonshot",
+    "popularity": 83,
+    "context": 1048576,
+    "official": {
+      "provider": "moonshot",
+      "model": "kimi-k3-2-flash"
+    },
+    "aliases": [
+      "kimi-k3-2-flash",
+      "kimi-k3.2-flash"
+    ]
+  },
+  "qwen4-35b-a3b": {
+    "label": "Qwen4-35B-A3B",
+    "vendor": "Alibaba",
+    "popularity": 79,
+    "context": 1000000,
+    "official": {
+      "provider": "alibaba",
+      "model": "qwen4-35b-a3b"
+    },
+    "aliases": [
+      "qwen4-35b-a3b"
+    ]
   }
 }

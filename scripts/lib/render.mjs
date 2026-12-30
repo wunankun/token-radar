@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -6,6 +7,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const css = readFileSync(join(HERE, 'style.css'), 'utf8');
 const clientJs = readFileSync(join(HERE, 'client.js'), 'utf8');
 const compareJs = readFileSync(join(HERE, 'compare.js'), 'utf8');
+const cardBytes = readFileSync(join(HERE, '../../docs/social-card.png'));
+const cardVersion = createHash('sha256').update(cardBytes).digest('hex').slice(0, 12);
 
 function esc(s) {
   return String(s == null ? '' : s)
@@ -51,13 +54,13 @@ export function renderSite({ meta, rows, models, config }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(pageUrl)}">
-<meta property="og:image" content="${esc(pageUrl)}social-card.png">
+<meta property="og:image" content="${esc(pageUrl)}social-card.png?v=${cardVersion}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${esc(pageUrl)}social-card.png">
+<meta name="twitter:image" content="${esc(pageUrl)}social-card.png?v=${cardVersion}">
 <meta name="color-scheme" content="light">
 <style>
 ${css}

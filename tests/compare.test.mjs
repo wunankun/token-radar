@@ -66,3 +66,30 @@ test('four current Gemini IDs resolve to distinct official Standard records, Arg
   assert.equal(official['gemini-4-argon'].source, 'openrouter');
   assert.match(official['gemini-4-argon'].note, /历史/);
 });
+
+test('new GLM and Qwen models use standard official USD prices, Kimi Flash is only a reference', async () => {
+  const { buildOfficialIndex, normalizeEntry } = await import('../scripts/lib/normalize.mjs');
+  const { index } = buildOfficialIndex(JSON.parse(read('../data/official.json')));
+  const entries = {
+    'glm-5-4': [[1.4, 4.4, .26], 'official', 'https://docs.z.ai/guides/overview/pricing'],
+    'qwen4-35b-a3b': [[.06, .36, .003], 'official', 'https://www.alibabacloud.com/help/en/model-studio/model-pricing'],
+    'kimi-k3-2-flash': [[.30, 1.20, .006], 'reference', 'https://openrouter.ai/moonshotai/kimi-k3.2-flash']
+  };
+  for (const [id, [rates, source, url]] of Object.entries(entries)) {
+    const info = index.get(id);
+    assert.deepEqual([info.usd.input, info.usd.output, info.usd.cache_read], rates);
+    const { row, error } = normalizeEntry({
+      station: { id: info.provider, name: info.provider_name, kind: 'official' },
+      modelId: id, model: models[id], official: info, fx: 6.6711,
+      blend: { input: .7, output: .3 }, priceSource: source
+    });
+    assert.equal(error, undefined);
+    assert.equal(row.price_source, source);
+    assert.equal(row.pricing_url, url);
+    const html = compareMarkup(id, [row]);
+    assert.match(html, source === 'reference' ? /OpenRouter 参考价/ : /官方直购价/);
+    assert.ok(html.includes(url));
+    if (source === 'reference') assert.match(html, /自助 API 尚未开放/);
+    if (id === 'qwen4-35b-a3b') assert.match(html, /新加坡 International/);
+  }
+});

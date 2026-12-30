@@ -22,6 +22,10 @@ I Code Easy 的 Astra 报价每百万 token 输入 ¥2.40、输出 ¥12、缓存
 
 Gemini 官方 Standard 价已补齐：[Gemini 4 Carbon](https://wunankun.github.io/token-radar/?model=gemini-4-carbon)、Gemini 4 Neon、Gemini 4 Hydrogen 和 Gemini Helium（API ID 是 `gemini-helium`）。这四个型号的估算不混用批处理、邀请制折扣或 Google AI 订阅。Gemini 4 Argon 保留原 ID 与历史参考价。
 
+新增 [GLM-5.4](https://wunankun.github.io/token-radar/?model=glm-5-4)（Z.AI 国际标准价）、[Qwen4-35B-A3B](https://wunankun.github.io/token-radar/?model=qwen4-35b-a3b)（阿里云新加坡 International 标准按量价）和 [Kimi K3.2 Flash](https://wunankun.github.io/token-radar/?model=kimi-k3-2-flash)（OpenRouter 挂牌参考价，未实测；Kimi 官方 API 自助开通尚未开放）。不同地区、缓存写入和套餐条件请以价格来源为准。
+
+外部分享预览采用固定定位文案，不展示随时间变化的最低价或折扣。分享卡片源图为 `docs/social-card.png`，修改后运行 `python3 scripts/make-social-card.py`（需 Pillow）；构建会根据图片内容更新预览 URL 的版本参数。
+
 ## 价格是怎么折算的
 
 同样写着「倍率」，有的乘官方美元价后以人民币结算，有的直接乘官方人民币价；美元直采还需要按汇率转换。收录时记录各站实际使用的口径，而不是默认拿某个倍数当折扣。若有已核实的计费系数，才计入折算。充值活动单独列出，不混入首页估算。
