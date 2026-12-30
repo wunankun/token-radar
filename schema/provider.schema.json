@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://example.com/token-radar/provider.schema.json",
   "title": "Provider（中转站 / 官方）",
-  "description": "data/providers/<id>.json 的结构。单位为人民币/百万 token（absolute）或倍率（multiplier）。",
+  "description": "data/providers/<id>.json 的结构。绝对价以 currency 指定的币种/百万 token（默认人民币）记录，或倍率（multiplier）。",
   "type": "object",
   "required": [
     "id",
@@ -254,22 +254,36 @@
               "mode": {
                 "const": "absolute"
               },
+              "currency": {
+                "enum": ["USD", "CNY"],
+                "default": "CNY"
+              },
+              "pricing_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "conditional_quote": {
+                "type": "boolean"
+              },
+              "quote_condition": {
+                "type": "string"
+              },
               "input": {
                 "type": "number",
                 "minimum": 0,
-                "description": "元/百万 input token"
+                "description": "currency/百万 input token"
               },
               "output": {
                 "type": "number",
                 "minimum": 0,
-                "description": "元/百万 output token"
+                "description": "currency/百万 output token"
               },
               "cache_read": {
                 "type": [
                   "number",
                   "null"
                 ],
-                "description": "元/百万 缓存命中"
+                "description": "currency/百万 缓存命中"
               },
               "peak": {
                 "type": [

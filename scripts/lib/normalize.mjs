@@ -107,6 +107,9 @@ export function normalizeEntry({ station, modelId, model, stationModel, official
 
   let nominal;
   let mode = stationModel?.mode;
+  const listedCurrency = stationModel?.currency ?? 'CNY';
+  if (!['USD', 'CNY'].includes(listedCurrency)) return { error: `${station.id}/${modelId}: currency 必须是 USD 或 CNY` };
+  const absoluteUsd = mode === 'absolute' && listedCurrency === 'USD';
 
   if (station.kind === 'official' || priceSource === 'official' || priceSource === 'reference') {
     mode = 'official';
@@ -121,6 +124,7 @@ export function normalizeEntry({ station, modelId, model, stationModel, official
     if (nominal.input == null || nominal.output == null) {
       return { error: `${station.id}/${modelId}: absolute 模式必须给出 input 与 output` };
     }
+    if (absoluteUsd) nominal = scaleObj(nominal, fx);
   } else if (mode === 'multiplier') {
     if (!official) return { error: `${station.id}/${modelId}: 倍率模式需要官方基准价，但该模型没有官方价` };
     const value = num(stationModel.value);
@@ -141,7 +145,7 @@ export function normalizeEntry({ station, modelId, model, stationModel, official
   // 只有「按美元额度计价」的行才乘它：倍率乘的是官方美元价、或自动抓来的 model_ratio。
   // 声明为 1 的站 = 1 元买 1 美元额度（国内常见）；声明 7.3 的站 = 1 美元额度真要 ¥7.3。
   const moneyPerUsd = num(station.usd_rate) > 0 ? num(station.usd_rate) : 1;
-  const usdPriced = mode === 'multiplier' ? (stationModel?.base || 'usd_official') === 'usd_official' : !!stationModel?.observed;
+  const usdPriced = !absoluteUsd && (mode === 'multiplier' ? (stationModel?.base || 'usd_official') === 'usd_official' : !!stationModel?.observed);
   const bonus = rechargeBonus(station.recharge);
   const manualBilling = num(station.billing?.ratio);
   const probedBilling = num(health?.usage_ratio);
@@ -178,6 +182,8 @@ export function normalizeEntry({ station, modelId, model, stationModel, official
     basis = `${srcName} ${usd(official?.usd.input)} × ${fmt(value)}${fxNote || '（1 元买 1 美元额度）'} = ${cny(effective.input)}/M`;
   } else if (mode === 'multiplier') {
     basis = `${srcName}人民币 ${cny(officialCny?.input)} × ${fmt(value)} = ${cny(nominal.input)}/M`;
+  } else if (absoluteUsd) {
+    basis = `站上标价 ${usd(stationModel.input)}/M × 汇率 ${fmt(fx)} = ${cny(nominal.input)}/M`;
   } else if (stationModel?.observed && stationModel?.group && official?.usd?.input) {
     // 自动抓的行：model_ratio 是站上的基准倍率，group.ratio 是「用户会落到的那一档」
     const g = stationModel.group;
@@ -258,6 +264,9 @@ export function normalizeEntry({ station, modelId, model, stationModel, official
       calc_basis: basis,
       group: stationModel?.group ?? null,
       observed: !!stationModel?.observed,
+      quote_condition: stationModel?.quote_condition ?? null,
+      conditional_quote: stationModel?.conditional_quote === true,
+      source_currency: mode === 'absolute' ? listedCurrency : null,
       tiers: tiers || null,
       recharge: station.recharge || null,
       calc_adjust: adj.join(' '),
@@ -266,9 +275,9 @@ export function normalizeEntry({ station, modelId, model, stationModel, official
       peak: stationModel?.peak || ((mode === 'official' || mode === 'multiplier') && official?.peak ? official.peak : null),
       pricing_url: mode === 'official'
         ? official?.pricing_url ?? station.pricing_url ?? station.homepage ?? null
-        : station.pricing_url ?? station.homepage ?? null,
+        : stationModel?.pricing_url ?? station.pricing_url ?? station.homepage ?? null,
       peak_cny: stationModel?.peak
-        ? scaleObj(stationModel.peak, billing * (usdPriced ? moneyPerUsd : 1))
+        ? scaleObj(stationModel.peak, billing * (absoluteUsd ? fx : usdPriced ? moneyPerUsd : 1))
         : (mode === 'official' && official?.peak ? scaleObj(official.peak, fx * billing) : null),
     },
   };

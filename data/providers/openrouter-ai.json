@@ -1,0 +1,105 @@
+{
+  "id": "openrouter-ai",
+  "name": "OpenRouter",
+  "kind": "aggregator",
+  "homepage": "https://openrouter.ai/",
+  "pricing_url": "https://openrouter.ai/pricing",
+  "first_seen": "2026-12-30",
+  "price_updated_at": "2026-12-30",
+  "status": "active",
+  "risk_flags": [
+    "unverified"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "未实测调用。Standard 最低购买 $5 credits；银行卡充值费 5.5% 且最低 $0.80，crypto 5%，可能另有税费。示例未计充值费；实际取决于选择的路由，rate 与充值条件分开。",
+  "models": {
+    "gpt-6.3-astra": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 8,
+      "output": 40,
+      "cache_read": 0.4,
+      "pricing_url": "https://openrouter.ai/openai/gpt-6.3-astra",
+      "quote_condition": "所列为 标准 OpenAI / Azure 等 挂牌价；充值费另计",
+      "conditional_quote": true,
+      "note": "适用单轮输入 ≤272K；更长请求另计。"
+    },
+    "claude-sonnet-5-6": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.1,
+      "pricing_url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
+      "quote_condition": "所列为 标准 Anthropic 等 挂牌价；充值费另计",
+      "conditional_quote": true,
+      "note": "缓存写入另计。"
+    },
+    "claude-opus-5-6": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2,
+      "pricing_url": "https://openrouter.ai/anthropic/claude-opus-5.6",
+      "quote_condition": "所列为 标准 Anthropic 等 挂牌价；充值费另计",
+      "conditional_quote": true,
+      "note": "缓存写入另计。"
+    },
+    "gemini-4-carbon": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2,
+      "pricing_url": "https://openrouter.ai/google/gemini-4-carbon",
+      "quote_condition": "所列为 Google AI Studio Standard / Vertex 挂牌价；充值费另计",
+      "conditional_quote": true,
+      "note": "非 Flex/Priority。"
+    },
+    "gemini-4-neon": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 3,
+      "output": 15,
+      "cache_read": 0.15,
+      "pricing_url": "https://openrouter.ai/google/gemini-4-neon",
+      "quote_condition": "所列为 Google AI Studio Standard / Vertex 挂牌价；充值费另计",
+      "conditional_quote": true,
+      "note": "非 Flex/Priority。"
+    },
+    "gemini-4-hydrogen": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.5,
+      "output": 7.5,
+      "cache_read": 0.075,
+      "pricing_url": "https://openrouter.ai/google/gemini-4-hydrogen",
+      "quote_condition": "所列为 Google AI Studio Standard / Vertex 挂牌价；充值费另计",
+      "conditional_quote": true,
+      "note": "非 Flex/Priority。"
+    },
+    "glm-5-4": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.2,
+      "output": 4,
+      "cache_read": 0.22,
+      "pricing_url": "https://openrouter.ai/z-ai/glm-5.4",
+      "quote_condition": "所列为 Reka AI 挂牌价；充值费另计",
+      "conditional_quote": true,
+      "note": "非临时审核或特价线路；其他线路价格不同。"
+    },
+    "qwen4-35b-a3b": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.06,
+      "output": 0.36,
+      "cache_read": 0.003,
+      "pricing_url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "quote_condition": "所列为 Alibaba Cloud Int. 挂牌价；充值费另计",
+      "conditional_quote": true,
+      "note": "非 Flex 或活动低价。"
+    }
+  }
+}

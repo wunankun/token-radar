@@ -48,7 +48,7 @@
   const singleInputLimit = r => (r.note || '').match(
     /(?:适用(?:单轮|单次|单请求)?输入\s*(?:[:：]\s*)?(?:≤|<=|不超过)\s*)(\d[\d,]*(?:\.\d+)?\s*(?:[KM万]|tokens?)?)/i
   )?.[1]?.trim();
-  const conditional = r => Boolean(r.peak || r.group?.name || r.station.id === 'cczz2-xyz'
+  const conditional = r => Boolean(r.conditional_quote || r.peak || r.group?.name || r.station.id === 'cczz2-xyz'
     || singleInputLimit(r) || /适用单轮输入|限时|专用|特惠|限分组/.test(r.note || ''));
   const estimate = (rate, qty) => rate && numeric(rate.input) && numeric(rate.output)
     ? (rate.input * qty.input + rate.output * qty.output) / 100 : null;
@@ -69,6 +69,7 @@
   }
   function conditions(r) {
     const items = [];
+    if (r.quote_condition) items.push(r.quote_condition);
     if (r.station.id === 'cczz2-xyz') items.push('仅国模组');
     if (r.peak) items.push('有峰谷价，低价是谷时价');
     if (r.group?.name && r.station.id !== 'cczz2-xyz') items.push('分组：' + r.group.name);
@@ -160,14 +161,16 @@
       results.innerHTML = group('订阅套餐', matching.filter(subscription), qty, '暂未收录这个型号的订阅套餐。');
       return;
     }
-    status.textContent = chosen.label + ' · 人民币估算，不是账单。'
+    const nOrdinary = new Set(fixed.filter(r => !conditional(r)).map(r => r.station.id)).size;
+    const nConditional = new Set(fixed.filter(conditional).map(r => r.station.id)).size;
+    status.textContent = chosen.label + ' · ' + nOrdinary + ' 家普通按量报价，' + nConditional + ' 家有条件报价。人民币估算，不是账单。'
       + (!fixed.some(measured) ? ' 本型号暂无中转站扣费实测。' : '')
       + (inputError ? ' 有一栏用量无效，暂按默认值估算。' : '');
     results.innerHTML = matching.filter(official).map(r => reference(r, qty)).join('')
       + group('扣费记录已核对', sorted(fixed.filter(r => measured(r) && !conditional(r))), qty)
       + group('按公开报价排序', sorted(fixed.filter(r => !measured(r) && !conditional(r))), qty,
         fixed.some(conditional) ? '这个型号暂无可直接对比的普通报价；请看下方有条件报价。' : '暂未收录这个型号的普通按量报价。')
-      + group('有条件的报价 · 不参与上方排序', fixed.filter(conditional), qty)
+      + group('有条件的报价 · 不参与上方排序', sorted(fixed.filter(conditional)), qty)
       + group('浮动报价 · 不参与排序', matching.filter(market), qty);
   }
   byId('qc-shortcuts').replaceChildren(...quick.map(m => {

@@ -1,0 +1,138 @@
+{
+  "id": "apimart-ai",
+  "name": "APIMart",
+  "kind": "aggregator",
+  "homepage": "https://apimart.ai/",
+  "pricing_url": "https://apimart.ai/pricing",
+  "first_seen": "2026-12-30",
+  "price_updated_at": "2026-12-30",
+  "status": "active",
+  "risk_flags": [
+    "unverified"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "官网默认展示 Gold 档，1 USD=10 credits；账号 Gold 资格及最低充值未独立确认，暂分条件报价，未实测，不采用 Platinum/Diamond 或充值优惠。",
+  "models": {
+    "gpt-6.3-astra": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 6.4,
+      "output": 32,
+      "cache_read": 0.32,
+      "pricing_url": "https://apimart.ai/model/llm/gpt?id=gpt-6.3-astra",
+      "quote_condition": "Gold 档，适用单轮输入 ≤272K",
+      "conditional_quote": true,
+      "note": "超272K：$12.8/$48/$0.64。"
+    },
+    "claude-sonnet-5-6": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.9,
+      "output": 9.5,
+      "cache_read": 0.095,
+      "pricing_url": "https://apimart.ai/model/llm/claude?id=claude-sonnet-5-6",
+      "quote_condition": "Gold 档",
+      "conditional_quote": true,
+      "note": "5m 写入 $2.375/M、1h $3.8/M。"
+    },
+    "claude-opus-5-6": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 3.8,
+      "output": 19,
+      "cache_read": null,
+      "pricing_url": "https://apimart.ai/pricing",
+      "quote_condition": "Gold 档",
+      "conditional_quote": true,
+      "note": "总价目列明确价格，缓存细节未独立核实。"
+    },
+    "gemini-4-carbon": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 3.2,
+      "output": 16,
+      "cache_read": null,
+      "pricing_url": "https://apimart.ai/pricing",
+      "quote_condition": "Gold 档",
+      "conditional_quote": true,
+      "note": "总价目标示 Gold 价；缓存价待核。"
+    },
+    "gemini-4-neon": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 2.4,
+      "output": 12,
+      "cache_read": null,
+      "pricing_url": "https://apimart.ai/pricing",
+      "quote_condition": "Gold 档",
+      "conditional_quote": true,
+      "note": "总价目标示 Gold 价；缓存价待核。"
+    },
+    "gemini-4-hydrogen": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.2,
+      "output": 6,
+      "cache_read": null,
+      "pricing_url": "https://apimart.ai/pricing",
+      "quote_condition": "Gold 档",
+      "conditional_quote": true,
+      "note": "总价目标示 Gold 价；缓存价待核。"
+    },
+    "gemini-helium": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.2,
+      "output": 6,
+      "cache_read": 0.06,
+      "pricing_url": "https://apimart.ai/model/llm/gemini",
+      "quote_condition": "Gold 档",
+      "conditional_quote": true,
+      "note": "Gemini 模型页核对，缓存命中 $0.06/M。"
+    },
+    "gpt-6.2-sol": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.6,
+      "output": 8,
+      "cache_read": 0.08,
+      "pricing_url": "https://apimart.ai/model/llm/gpt-6.2-sol",
+      "quote_condition": "Gold 档，适用单轮输入 ≤272K",
+      "conditional_quote": true,
+      "note": "短上下文档，长上下文另计。"
+    },
+    "gpt-6-astra": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 8,
+      "output": 40,
+      "cache_read": 0.8,
+      "pricing_url": "https://apimart.ai/model/llm/gpt-6-astra",
+      "quote_condition": "Gold 档",
+      "conditional_quote": true,
+      "note": "单模型公开 Gold 报价。"
+    },
+    "claude-opus-5-5": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 3.8,
+      "output": 19,
+      "cache_read": null,
+      "pricing_url": "https://apimart.ai/pricing",
+      "quote_condition": "Gold 档",
+      "conditional_quote": true,
+      "note": "总价目当前 Gold 价，不使用历史旧页面的缓存数字。"
+    },
+    "claude-sonnet-5-5": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.9,
+      "output": 9.5,
+      "cache_read": null,
+      "pricing_url": "https://apimart.ai/pricing",
+      "quote_condition": "Gold 档",
+      "conditional_quote": true,
+      "note": "总价目当前 Gold 价，缓存价待核。"
+    }
+  }
+}

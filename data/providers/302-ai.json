@@ -1,0 +1,97 @@
+{
+  "id": "302-ai",
+  "name": "302.AI",
+  "kind": "aggregator",
+  "homepage": "https://302.ai/",
+  "pricing_url": "https://302.ai/product/list",
+  "first_seen": "2026-12-30",
+  "price_updated_at": "2026-12-30",
+  "status": "active",
+  "risk_flags": [
+    "unverified"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "官方模型详情页美元公开价。帮助中心 1 PTC = 1 USD；先充值后按量扣费，最低充值未核实；未实测。特价模型须使用 sale/ 前缀。",
+  "models": {
+    "gpt-6.3-astra": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 8,
+      "output": 40,
+      "cache_read": 0.4,
+      "pricing_url": "https://302.ai/product/detail/gpt-6.3-astra",
+      "quote_condition": "适用单轮输入 ≤272K；长上下文价待核实",
+      "conditional_quote": true,
+      "note": "公开标准档；长上下文阶梯未在本页分别列明，不能据此推断超272K的费用。"
+    },
+    "gpt-6.2-sol": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.1,
+      "pricing_url": "https://302.ai/product/detail/gpt-6.2-sol",
+      "quote_condition": "适用单轮输入 ≤272K；长上下文价待核实",
+      "conditional_quote": true,
+      "note": "公开标准档；超272K输入价待核实。"
+    },
+    "claude-sonnet-5-6": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.7,
+      "output": 8.5,
+      "cache_read": 0.085,
+      "pricing_url": "https://302.ai/product/detail/sale%2Fclaude-sonnet-5-6",
+      "quote_condition": "特价专区，须使用 sale/ 模型 ID，活动可能结束",
+      "conditional_quote": true,
+      "note": "特价模型 API ID sale/claude-sonnet-5-6，缓存写入 $2.125/M；普通 ID $2/$10/$0.1。"
+    },
+    "claude-opus-5-6": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 3.4,
+      "output": 17,
+      "cache_read": 0.17,
+      "pricing_url": "https://302.ai/product/detail/sale%2Fclaude-opus-5-6",
+      "quote_condition": "特价专区，须使用 sale/ 模型 ID，活动可能结束",
+      "conditional_quote": true,
+      "note": "特价模型 API ID sale/claude-opus-5-6，缓存写入 $4.25/M；普通 ID $4/$20/$0.2。"
+    },
+    "glm-5-4": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.142857,
+      "output": 4,
+      "cache_read": 0.285714,
+      "pricing_url": "https://302.ai/product/detail/glm-5.4",
+      "note": "依据当前单模型价目，而非官网原价列。"
+    },
+    "gemini-4-carbon": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2,
+      "pricing_url": "https://302.ai/product/detail/gemini-4-carbon",
+      "note": "公开标准文本价。"
+    },
+    "gemini-4-neon": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 3,
+      "output": 15,
+      "cache_read": 0.15,
+      "pricing_url": "https://302.ai/product/detail/gemini-4-neon",
+      "note": "公开标准文本价。"
+    },
+    "gemini-4-hydrogen": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.5,
+      "output": 7.5,
+      "cache_read": 0.075,
+      "pricing_url": "https://302.ai/product/detail/gemini-4-hydrogen",
+      "note": "公开标准文本价。"
+    }
+  }
+}

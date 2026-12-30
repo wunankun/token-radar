@@ -93,3 +93,42 @@ test('new GLM and Qwen models use standard official USD prices, Kimi Flash is on
     if (id === 'qwen4-35b-a3b') assert.match(html, /新加坡 International/);
   }
 });
+
+test('absolute USD rates convert exactly once, selected route conditions stay outside ordinary ranking', async () => {
+  const { normalizeEntry, buildOfficialIndex } = await import('../scripts/lib/normalize.mjs');
+  const { index } = buildOfficialIndex(JSON.parse(read('../data/official.json')));
+  const provider = JSON.parse(read('../data/providers/openrouter-ai.json'));
+  const id = 'gpt-6.3-astra';
+  const convert = (fx, stationModel = provider.models[id]) => normalizeEntry({
+    station: {...provider, usd_rate: 7.3}, modelId: id, model: models[id], stationModel,
+    official: index.get(id), fx, blend: {input: .7, output: .3}, priceSource: 'manual'
+  }).row;
+  const r = convert(6.5);
+  assert.deepEqual(r.effective, {input:52, output:260, cache_read:2.6});
+  assert.equal(convert(7).effective.input,56);
+  assert.equal(r.source_currency,'USD');
+  assert.equal(r.pricing_url,'https://openrouter.ai/openai/gpt-6.3-astra');
+  assert.match(r.calc, /\$8\/M × 汇率 6.5/);
+  assert.equal(r.conditional_quote, true);
+  const html = compareMarkup(id, [r, {station:{id:'normal',name:'普通站'},effective:{input:12,output:16}}]);
+  const [ranked, conditional] = html.split('有条件的报价 · 不参与上方排序');
+  assert.doesNotMatch(ranked,/OpenRouter/);
+  assert.match(conditional,/OpenRouter/);
+  assert.match(conditional,/充值费另计/);
+  assert.match(conditional,/公开报价，未实测/);
+  assert.equal(convert(6.5,{mode:'absolute',input:2,output:3,cache_read:.1}).effective.input,2);
+});
+
+test('each new provider uses explicit currency, source and unverified status', () => {
+  for (const id of ['302-ai','aihubmix-com','apimart-ai','deepinfra-com','openrouter-ai','ppio-com']) {
+    const p = JSON.parse(read('../data/providers/'+id+'.json'));
+    assert.ok(p.risk_flags.includes('unverified'));
+    for (const [model, price] of Object.entries(p.models)) {
+      assert.ok(models[model]);
+      assert.ok(['USD','CNY'].includes(price.currency));
+      assert.match(price.pricing_url,/^https:\/\//);
+      assert.ok(price.input > 0 && price.output > 0);
+      assert.ok(!price.conditional_quote || price.quote_condition);
+    }
+  }
+});

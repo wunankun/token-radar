@@ -26,6 +26,12 @@ Gemini 官方 Standard 价已补齐：[Gemini 4 Carbon](https://wunankun.github.
 
 外部分享预览采用固定定位文案，不展示随时间变化的最低价或折扣。分享卡片源图为 `docs/social-card.png`，修改后运行 `python3 scripts/make-social-card.py`（需 Pillow）；构建会根据图片内容更新预览 URL 的版本参数。
 
+### 站点覆盖与报价口径
+
+已加入 AIHubMix、302.AI、APIMart、OpenRouter、DeepInfra 与 PPIO 派欧云的公开价目作为独立服务商。选择模型后会单独列出有多少家普通按量报价、多少家有条件报价，不把官方直购参照和订阅套餐计入中转站数量。条件区按示例估算金额展示，仅供核对，不能视作普通最低价。比如 [GPT-6.3 Astra](https://wunankun.github.io/token-radar/?model=gpt-6.3-astra) 必须比较每次请求的输入长度、实际线路及会员档；[Claude Sonnet 5.6](https://wunankun.github.io/token-radar/?model=claude-sonnet-5-6) 的 302.AI 特价需使用 `sale/` 模型 ID，不能当普通 ID 报价。OpenRouter 平台充值费另计，APIMart Gold 资格未独立核实，DeepInfra 活动价条件单列。新收录均未实测账单，也未付费调用。
+
+美元标价在 `data/providers/*.json` 保留 `currency: "USD"` 原始数字，构建按 config 汇率转换为人民币（默认 CNY 的旧行保持原含义）；来源链接指向具体价目页。没有缓存价的行显示未公布。
+
 ## 价格是怎么折算的
 
 同样写着「倍率」，有的乘官方美元价后以人民币结算，有的直接乘官方人民币价；美元直采还需要按汇率转换。收录时记录各站实际使用的口径，而不是默认拿某个倍数当折扣。若有已核实的计费系数，才计入折算。充值活动单独列出，不混入首页估算。

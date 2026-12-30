@@ -1,0 +1,66 @@
+{
+  "id": "deepinfra-com",
+  "name": "DeepInfra",
+  "kind": "aggregator",
+  "homepage": "https://deepinfra.com/",
+  "pricing_url": "https://deepinfra.com/pricing",
+  "first_seen": "2026-12-30",
+  "price_updated_at": "2026-12-30",
+  "status": "active",
+  "risk_flags": [
+    "unverified"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "公开 Serverless 模型按量 USD 价格；促销单独标记。未充值、未调用；最低充值以结账页为准。",
+  "models": {
+    "qwen4-35b-a3b": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.048,
+      "output": 0.288,
+      "cache_read": 0.0024,
+      "pricing_url": "https://deepinfra.com/pricing",
+      "quote_condition": "当前促销价，期限未公布",
+      "conditional_quote": true,
+      "note": "当前 20% off；标准 $0.06/$0.36/$0.003。"
+    },
+    "qwen4-max": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.413,
+      "output": 4.24,
+      "cache_read": 0.071,
+      "pricing_url": "https://deepinfra.com/pricing",
+      "note": "合作模型，通过阿里云 upstream API。"
+    },
+    "kimi-k3-1-pro": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.9,
+      "output": 9.5,
+      "cache_read": 0.19,
+      "pricing_url": "https://deepinfra.com/pricing",
+      "quote_condition": "当前促销价，期限未公布",
+      "conditional_quote": true,
+      "note": "当前 5% off；标准 $2/$10/$0.2。"
+    },
+    "kimi-k3": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 2.85,
+      "output": 14.25,
+      "cache_read": 0.285,
+      "pricing_url": "https://deepinfra.com/pricing",
+      "note": "官网按量 USD 价。"
+    },
+    "glm-5-4": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.19,
+      "output": 3.74,
+      "cache_read": 0.221,
+      "pricing_url": "https://deepinfra.com/pricing",
+      "note": "使用当前官网价目表的 USD 标价。"
+    }
+  }
+}

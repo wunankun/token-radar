@@ -1,0 +1,104 @@
+{
+  "id": "aihubmix-com",
+  "name": "AIHubMix",
+  "kind": "aggregator",
+  "homepage": "https://aihubmix.com/",
+  "pricing_url": "https://aihubmix.com/models",
+  "first_seen": "2026-12-30",
+  "price_updated_at": "2026-12-30",
+  "status": "active",
+  "risk_flags": [
+    "unverified"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "原始模型页标准 USD 按量报价，未实测。公开说明称卡/加密货币充值最低 $15，实际支付条件以结账页为准；不计外部通道费或优惠。",
+  "models": {
+    "gpt-6.3-astra": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 8,
+      "output": 40,
+      "cache_read": 0.4,
+      "pricing_url": "https://aihubmix.com/model/gpt-6.3-astra",
+      "quote_condition": "适用单轮输入 ≤272K",
+      "conditional_quote": true,
+      "note": "单次输入 >272K 时 $16/$60/$0.8；缓存写入依阶梯另收。"
+    },
+    "claude-sonnet-5-6": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 2.2,
+      "output": 11,
+      "cache_read": 0.11,
+      "pricing_url": "https://aihubmix.com/model/claude-sonnet-5-6",
+      "note": "缓存写入 5m $2.75/M，1h $4.4/M。"
+    },
+    "claude-opus-5-6": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 4.4,
+      "output": 22,
+      "cache_read": 0.22,
+      "pricing_url": "https://aihubmix.com/model/claude-opus-5-6",
+      "note": "缓存写入 5m $5.5/M，1h $8.8/M。"
+    },
+    "kimi-k3-2-flash": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.33,
+      "output": 1.32,
+      "cache_read": 0.0066,
+      "pricing_url": "https://aihubmix.com/model/kimi-k3.2-flash",
+      "note": "缓存写入 5m $0.33/M，1h $0.66/M。"
+    },
+    "glm-5-4": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.1765,
+      "output": 4.1176,
+      "cache_read": 0.2941,
+      "pricing_url": "https://aihubmix.com/model/glm-5.4",
+      "quote_condition": "指定公开价目线路；不同线路价格不同",
+      "conditional_quote": true,
+      "note": "价目所列路由价；Z.AI 路由另为 $1.4/$4.4/$0.26，以实际选用线路为准。"
+    },
+    "qwen4-35b-a3b": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.1178,
+      "output": 0.7068,
+      "cache_read": 0.0059,
+      "pricing_url": "https://aihubmix.com/model/qwen4-35b-a3b",
+      "quote_condition": "不同路由价不一致，采用价目表而非最低路线",
+      "conditional_quote": true,
+      "note": "采用价格表报价；页面另列 Alibaba 路由 $0.0589/$0.3534/$0.0029，口径不一致，不取最低数。"
+    },
+    "gemini-4-neon": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 3.3,
+      "output": 16.5,
+      "cache_read": 0.165,
+      "pricing_url": "https://aihubmix.com/model/gemini-4-neon",
+      "note": "文本价格，不含搜索或缓存写入。"
+    },
+    "gemini-4-hydrogen": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.65,
+      "output": 8.25,
+      "cache_read": 0.0825,
+      "pricing_url": "https://aihubmix.com/model/gemini-4-hydrogen",
+      "note": "文本价格，不含搜索或缓存写入。"
+    },
+    "gemini-4-carbon": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 4.4,
+      "output": 22,
+      "cache_read": 0.22,
+      "pricing_url": "https://aihubmix.com/model/gemini-4-carbon",
+      "note": "文本价格，不含搜索或缓存写入。"
+    }
+  }
+}
