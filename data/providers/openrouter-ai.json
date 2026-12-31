@@ -5,7 +5,7 @@
   "homepage": "https://openrouter.ai/",
   "pricing_url": "https://openrouter.ai/pricing",
   "first_seen": "2026-12-30",
-  "price_updated_at": "2026-12-30",
+  "price_updated_at": "2026-12-31",
   "status": "active",
   "risk_flags": [
     "unverified"
@@ -100,6 +100,17 @@
       "quote_condition": "所列为 Alibaba Cloud Int. 挂牌价；充值费另计",
       "conditional_quote": true,
       "note": "非 Flex 或活动低价。"
+    },
+    "kimi-k3-2-flash": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.3,
+      "output": 1.2,
+      "cache_read": 0.006,
+      "pricing_url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+      "quote_condition": "Modal / Moonshot AI Standard 挂牌价；最低购买 $5 credits，充值费另计",
+      "conditional_quote": true,
+      "note": "两个上游同价但只计为一家 OpenRouter；暂不支持 1 小时缓存档。"
     }
   }
 }

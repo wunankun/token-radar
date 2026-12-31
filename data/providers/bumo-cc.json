@@ -1,0 +1,99 @@
+{
+  "id": "bumo-cc",
+  "name": "不墨 Router",
+  "kind": "aggregator",
+  "homepage": "https://router.bumo.cc/",
+  "pricing_url": "https://router.bumo.cc/v1/models",
+  "first_seen": "2026-12-31",
+  "price_updated_at": "2026-12-31",
+  "status": "active",
+  "risk_flags": [
+    "unverified"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "公开实时模型接口与厂商文档交叉核对。微信、支付宝最低充值 ¥10，无月费（https://bumo.cc/blog/openrouter-alternative-alipay-wechat-dual-protocol-2026）；未验证实际注册、充值及扣费。仅收录标准通道，折扣通道单独说明。",
+  "models": {
+    "kimi-k3-2-flash": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 2,
+      "output": 8,
+      "cache_read": 0.04,
+      "pricing_url": "https://router.bumo.cc/v1/models",
+      "quote_condition": "标准通道，最低充值 ¥10；实际支付未测试",
+      "note": "标准 API ID kimi/kimi-k3.2-flash；"
+    },
+    "glm-5-4": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 8,
+      "output": 28,
+      "cache_read": 2,
+      "pricing_url": "https://router.bumo.cc/v1/models",
+      "quote_condition": "标准通道，最低充值 ¥10；实际支付未测试",
+      "note": "标准 API ID glm/glm-5.4；另有 glm/glm-5.4-discount 折扣通道，输入/输出/缓存读取 ¥6.8/23.8/1.7，第三方线路不与标准通道混排。"
+    },
+    "glm-5-3": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 8,
+      "output": 28,
+      "cache_read": 2,
+      "pricing_url": "https://router.bumo.cc/v1/models",
+      "quote_condition": "标准通道，最低充值 ¥10；实际支付未测试",
+      "note": "标准 API ID glm/glm-5.3；另有 glm/glm-5.3-discount 折扣通道，输入/输出/缓存读取 ¥4.4/15.4/1.1，第三方线路不与标准通道混排。"
+    },
+    "glm-5-3-flash": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 0.8,
+      "output": 2.8,
+      "cache_read": 0.23,
+      "pricing_url": "https://router.bumo.cc/v1/models",
+      "quote_condition": "标准通道，最低充值 ¥10；实际支付未测试",
+      "note": "标准 API ID glm/glm-5.3-flash；另有 glm/glm-5.3-flash-discount 折扣通道，输入/输出/缓存读取 ¥0.52/1.82/0.1495，第三方线路不与标准通道混排。"
+    },
+    "qwen4-max": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 10,
+      "output": 30,
+      "cache_read": 0.5,
+      "pricing_url": "https://router.bumo.cc/v1/models",
+      "quote_condition": "标准通道，最低充值 ¥10；实际支付未测试",
+      "note": "标准 API ID qwen/qwen4-max；另有 qwen/qwen4-max-discount 折扣通道，输入/输出/缓存读取 ¥7/21/0.35，第三方线路不与标准通道混排。缓存写入 ¥12.5/M。"
+    },
+    "qwen3-8-flash": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 0.8,
+      "output": 2.7,
+      "cache_read": 0.1,
+      "pricing_url": "https://router.bumo.cc/v1/models",
+      "quote_condition": "标准通道，最低充值 ¥10；实际支付未测试",
+      "note": "标准 API ID qwen/qwen3.8-flash；另有 qwen/qwen3.8-flash-discount 折扣通道，输入/输出/缓存读取 ¥0.48/1.62/0.06，第三方线路不与标准通道混排。缓存写入 ¥1.25/M。"
+    },
+    "deepseek-flash": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 2,
+      "output": 8,
+      "cache_read": 0.04,
+      "pricing_url": "https://router.bumo.cc/v1/models",
+      "quote_condition": "峰时标准通道价，闲时另价；最低充值 ¥10",
+      "note": "标准 API ID deepseek/deepseek-flash；峰时价；工作日北京时间 9–12、14–18，闲时输入/输出/缓存读取 ¥1/4/0.02。另有 deepseek/deepseek-flash-discount 折扣通道，输入/输出/缓存读取 ¥1/4/0.02，第三方线路不与标准通道混排。折扣通道闲时 ¥0.5/2/0.01。接口明确标注 V4.1 Flash 1214。",
+      "conditional_quote": true
+    },
+    "deepseek-v4-pro": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 9,
+      "output": 27,
+      "cache_read": 0.3,
+      "pricing_url": "https://router.bumo.cc/v1/models",
+      "quote_condition": "峰时标准通道价，闲时另价；最低充值 ¥10",
+      "note": "标准 API ID deepseek/deepseek-v4-pro；峰时价；工作日北京时间 9–12、14–18，闲时输入/输出/缓存读取 ¥4.5/13.5/0.15。另有 deepseek/deepseek-v4-pro-discount 折扣通道，输入/输出/缓存读取 ¥4.5/13.5/0.15，第三方线路不与标准通道混排。折扣通道闲时 ¥2.25/6.75/0.075。",
+      "conditional_quote": true
+    }
+  }
+}

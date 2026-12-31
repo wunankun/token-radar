@@ -22,13 +22,15 @@ I Code Easy 的 Astra 报价每百万 token 输入 ¥2.40、输出 ¥12、缓存
 
 Gemini 官方 Standard 价已补齐：[Gemini 4 Carbon](https://wunankun.github.io/token-radar/?model=gemini-4-carbon)、Gemini 4 Neon、Gemini 4 Hydrogen 和 Gemini Helium（API ID 是 `gemini-helium`）。这四个型号的估算不混用批处理、邀请制折扣或 Google AI 订阅。Gemini 4 Argon 保留原 ID 与历史参考价。
 
-新增 [GLM-5.4](https://wunankun.github.io/token-radar/?model=glm-5-4)（Z.AI 国际标准价）、[Qwen4-35B-A3B](https://wunankun.github.io/token-radar/?model=qwen4-35b-a3b)（阿里云新加坡 International 标准按量价）和 [Kimi K3.2 Flash](https://wunankun.github.io/token-radar/?model=kimi-k3-2-flash)（OpenRouter 挂牌参考价，未实测；Kimi 官方 API 自助开通尚未开放）。不同地区、缓存写入和套餐条件请以价格来源为准。
+新增 [GLM-5.4](https://wunankun.github.io/token-radar/?model=glm-5-4)（Z.AI 国际标准价）、[Qwen4-35B-A3B](https://wunankun.github.io/token-radar/?model=qwen4-35b-a3b)（阿里云新加坡 International 标准按量价）和 [Kimi K3.2 Flash](https://wunankun.github.io/token-radar/?model=kimi-k3-2-flash)（Kimi 国际官方标准价，最低充值 $1；中国大陆官方 ¥2/¥8/¥0.04 每百万 input/output/cache read，最低充值 ¥10；OpenRouter 另列中转报价）。不同地区、缓存写入和套餐条件请以价格来源为准。
 
 外部分享预览采用固定定位文案，不展示随时间变化的最低价或折扣。分享卡片源图为 `docs/social-card.png`，修改后运行 `python3 scripts/make-social-card.py`（需 Pillow）；构建会根据图片内容更新预览 URL 的版本参数。
 
 ### 站点覆盖与报价口径
 
 已加入 AIHubMix、302.AI、APIMart、OpenRouter、DeepInfra 与 PPIO 派欧云的公开价目作为独立服务商。选择模型后会单独列出有多少家普通按量报价、多少家有条件报价，不把官方直购参照和订阅套餐计入中转站数量。条件区按示例估算金额展示，仅供核对，不能视作普通最低价。比如 [GPT-6.3 Astra](https://wunankun.github.io/token-radar/?model=gpt-6.3-astra) 必须比较每次请求的输入长度、实际线路及会员档；[Claude Sonnet 5.6](https://wunankun.github.io/token-radar/?model=claude-sonnet-5-6) 的 302.AI 特价需使用 `sale/` 模型 ID，不能当普通 ID 报价。OpenRouter 平台充值费另计，APIMart Gold 资格未独立核实，DeepInfra 活动价条件单列。新收录均未实测账单，也未付费调用。
+
+12 月 31 日新增不墨 Router（[实时价目](https://router.bumo.cc/v1/models)，微信/支付宝最低充值 ¥10）及 API易（[实时价目](https://api.apiyi.com/api/pricing)，固定人民币结算 1:7、最低充值 ¥35）。不墨收录标准路线，折扣及峰谷价单独说明；API易只取 Default 1× 标准价，不叠加充值赠送。DeepSeek 官方 deepseek-flash 现为 V4.1 Flash 1214，保留旧 ID。Gemini 4 [官方缓存计价公告](https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes)：2027-01-12 起非 Batch 缓存写入按基础输入价 1.25 倍计费，读价仍为 0.05 倍，可关闭新写入；当前估算暂不预收未来费用。
 
 美元标价在 `data/providers/*.json` 保留 `currency: "USD"` 原始数字，构建按 config 汇率转换为人民币（默认 CNY 的旧行保持原含义）；来源链接指向具体价目页。没有缓存价的行显示未公布。
 

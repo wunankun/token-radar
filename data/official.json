@@ -31,8 +31,9 @@
             "output": 1.2,
             "cache_read": 0.006
           },
-          "note": "谷价（off-peak）；峰价为谷价的 2 倍（×2）。峰时：UTC 01:00–04:00、06:00–10:00 的周一至周五（中国法定节假日除外），其余时间均为谷价。1M 上下文，最大输出 384K。",
-          "source": "official"
+          "note": "谷价（off-peak）；峰价为谷价的 2 倍（×2）。峰时：UTC 01:00–04:00、06:00–10:00 的周一至周五（中国法定节假日除外），其余时间均为谷价。1M 上下文，最大输出 384K。官方 API ID deepseek-flash 自 2026-12-14 由 DeepSeek V4.1 Flash 1214 提供服务；旧 ID deepseek-v4-flash 仍兼容，价格未变。",
+          "source": "official",
+          "verified_at": "2026-12-31"
         },
         "deepseek-v3-2": {
           "input": 0.26,
@@ -303,10 +304,10 @@
           "input": 0.3,
           "output": 1.2,
           "cache_read": 0.006,
-          "source": "openrouter",
-          "openrouter_id": "moonshotai/kimi-k3.2-flash",
-          "verified_at": "2026-12-30",
-          "note": "OpenRouter 挂牌参考价，未实测扣费。Kimi 官方价目同为 $0.30/$1.20/$0.006，但官网自助 API 尚未开放，需联系销售；不标成普通官方直购。OpenRouter 暂不支持 1 小时缓存档。"
+          "source": "official",
+          "pricing_url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+          "verified_at": "2026-12-31",
+          "note": "Kimi 国际官方按量价，最低充值 $1；中国大陆官方另为人民币 ¥2/¥8/¥0.04 每百万 input/output/cache read，最低充值 ¥10（https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart）。同一精确 API ID kimi-k3.2-flash，全上下文统一价格，缓存写入另计。未实测扣费。"
         }
       }
     },
@@ -470,7 +471,7 @@
           "source": "official",
           "pricing_url": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
           "verified_at": "2026-12-29",
-          "note": "Google Gemini Developer API Standard；输出包含思考 token。缓存读取另计，未计工具调用或其他服务档。"
+          "note": "Google Gemini Developer API Standard；输出包含思考 token。缓存读取另计，未计工具调用或其他服务档。 2027-01-12 起 Gemini 4 非 Batch 缓存写入按基础输入价 1.25 倍，读价不变；可关闭新写入，当前估算不预收。"
         },
         "gemini-4-neon": {
           "input": 3,
@@ -479,7 +480,7 @@
           "source": "official",
           "pricing_url": "https://aistudio.google.com/docs/pricing#gemini-4-neon",
           "verified_at": "2026-12-29",
-          "note": "Google Gemini Developer API Standard；输出包含思考 token。缓存读取另计，未计工具调用或其他服务档。"
+          "note": "Google Gemini Developer API Standard；输出包含思考 token。缓存读取另计，未计工具调用或其他服务档。 2027-01-12 起 Gemini 4 非 Batch 缓存写入按基础输入价 1.25 倍，读价不变；可关闭新写入，当前估算不预收。"
         },
         "gemini-helium": {
           "input": 1.5,
@@ -488,7 +489,7 @@
           "source": "official",
           "pricing_url": "https://aistudio.google.com/docs/pricing#gemini-helium",
           "verified_at": "2026-12-29",
-          "note": "Google Gemini Developer API Standard；输出包含思考 token。缓存读取另计，未计工具调用或其他服务档。"
+          "note": "Google Gemini Developer API Standard；输出包含思考 token。缓存读取另计，未计工具调用或其他服务档。 2027-01-12 起 Gemini 4 非 Batch 缓存写入按基础输入价 1.25 倍，读价不变；可关闭新写入，当前估算不预收。"
         },
         "gemini-4-hydrogen": {
           "input": 1.5,
@@ -497,7 +498,7 @@
           "source": "official",
           "pricing_url": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
           "verified_at": "2026-12-29",
-          "note": "Google Gemini Developer API Standard；输出包含思考 token。缓存读取另计，未计工具调用或其他服务档。"
+          "note": "Google Gemini Developer API Standard；输出包含思考 token。缓存读取另计，未计工具调用或其他服务档。 2027-01-12 起 Gemini 4 非 Batch 缓存写入按基础输入价 1.25 倍，读价不变；可关闭新写入，当前估算不预收。"
         },
         "gemini-4-argon": {
           "input": 2,

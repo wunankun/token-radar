@@ -1,0 +1,129 @@
+{
+  "id": "apiyi-com",
+  "name": "API易",
+  "kind": "aggregator",
+  "homepage": "https://api.apiyi.com/",
+  "pricing_url": "https://api.apiyi.com/api/pricing",
+  "first_seen": "2026-12-31",
+  "price_updated_at": "2026-12-31",
+  "status": "active",
+  "risk_flags": [
+    "unverified"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "公开价目接口 Default 分组 1×；中国人民币固定结算 1 USD=¥7，最低充值 ¥35（https://docs.apiyi.com/pricing）。不计充值赠送及其他分组折扣；账号、付款、扣费未实测。",
+  "models": {
+    "gpt-6.3-astra": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 56.0,
+      "output": 280.0,
+      "cache_read": 2.8,
+      "pricing_url": "https://api.apiyi.com/api/pricing",
+      "quote_condition": "单轮输入 ≤272K 的 Default 档；最低充值 ¥35",
+      "note": "API ID gpt-6.3-astra；Default 1×，人民币固定 7 元/美元，最低充值 ¥35；不计充值赠送。单轮输入超过 272K 时整次计费为 ¥112/420/5.6 每百万 input/output/cache read。",
+      "conditional_quote": true
+    },
+    "gpt-6.2-sol": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 14.0,
+      "output": 70.0,
+      "cache_read": 0.7,
+      "pricing_url": "https://api.apiyi.com/api/pricing",
+      "quote_condition": "单轮输入 ≤272K 的 Default 档；最低充值 ¥35",
+      "note": "API ID gpt-6.2-sol；Default 1×，人民币固定 7 元/美元，最低充值 ¥35；不计充值赠送。单轮输入超过 272K 时整次计费为 ¥28/105/1.4 每百万 input/output/cache read。",
+      "conditional_quote": true
+    },
+    "claude-sonnet-5-6": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 14,
+      "output": 70,
+      "cache_read": 0.7,
+      "pricing_url": "https://api.apiyi.com/api/pricing",
+      "quote_condition": "默认按量通道，最低充值 ¥35；实际支付未测试",
+      "note": "API ID claude-sonnet-5-6；Default 1×，人民币固定 7 元/美元，最低充值 ¥35；不计充值赠送。"
+    },
+    "claude-opus-5-6": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 28,
+      "output": 140,
+      "cache_read": 1.4,
+      "pricing_url": "https://api.apiyi.com/api/pricing",
+      "quote_condition": "默认按量通道，最低充值 ¥35；实际支付未测试",
+      "note": "API ID claude-opus-5-6；Default 1×，人民币固定 7 元/美元，最低充值 ¥35；不计充值赠送。"
+    },
+    "gemini-4-carbon": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 28,
+      "output": 140,
+      "cache_read": 1.4,
+      "pricing_url": "https://api.apiyi.com/api/pricing",
+      "quote_condition": "默认按量通道，最低充值 ¥35；实际支付未测试",
+      "note": "API ID gemini-4-carbon；Default 1×，人民币固定 7 元/美元，最低充值 ¥35；不计充值赠送。"
+    },
+    "gemini-4-neon": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 21.0,
+      "output": 105.0,
+      "cache_read": 1.05,
+      "pricing_url": "https://api.apiyi.com/api/pricing",
+      "quote_condition": "默认按量通道，最低充值 ¥35；实际支付未测试",
+      "note": "API ID gemini-4-neon；Default 1×，人民币固定 7 元/美元，最低充值 ¥35；不计充值赠送。"
+    },
+    "gemini-4-hydrogen": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 10.5,
+      "output": 52.5,
+      "cache_read": 0.525,
+      "pricing_url": "https://api.apiyi.com/api/pricing",
+      "quote_condition": "默认按量通道，最低充值 ¥35；实际支付未测试",
+      "note": "API ID gemini-4-hydrogen；Default 1×，人民币固定 7 元/美元，最低充值 ¥35；不计充值赠送。"
+    },
+    "gemini-helium": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 10.5,
+      "output": 52.5,
+      "cache_read": 0.525,
+      "pricing_url": "https://api.apiyi.com/api/pricing",
+      "quote_condition": "默认按量通道，最低充值 ¥35；实际支付未测试",
+      "note": "API ID gemini-helium；Default 1×，人民币固定 7 元/美元，最低充值 ¥35；不计充值赠送。"
+    },
+    "glm-5-4": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 9.8,
+      "output": 30.8,
+      "cache_read": 1.82,
+      "pricing_url": "https://api.apiyi.com/api/pricing",
+      "quote_condition": "默认按量通道，最低充值 ¥35；实际支付未测试",
+      "note": "API ID glm-5.4；Default 1×，人民币固定 7 元/美元，最低充值 ¥35；不计充值赠送。"
+    },
+    "qwen4-35b-a3b": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 0.42,
+      "output": 2.52,
+      "cache_read": 0.021,
+      "pricing_url": "https://api.apiyi.com/api/pricing",
+      "quote_condition": "默认按量通道，最低充值 ¥35；实际支付未测试",
+      "note": "API ID qwen4-35b-a3b；Default 1×，人民币固定 7 元/美元，最低充值 ¥35；不计充值赠送。"
+    },
+    "deepseek-flash": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 1.68,
+      "output": 6.72,
+      "cache_read": 0.0336,
+      "pricing_url": "https://api.apiyi.com/api/pricing",
+      "quote_condition": "默认按量通道，最低充值 ¥35；实际支付未测试",
+      "note": "API ID deepseek-v4.1-flash-1214；Default 1×，人民币固定 7 元/美元，最低充值 ¥35；不计充值赠送。12月17日默认价调整，非充值加赠价（https://docs.apiyi.com/live/2026-12/deepseek-v4-1-flash-price-cut）。"
+    }
+  }
+}

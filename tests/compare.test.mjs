@@ -67,13 +67,13 @@ test('four current Gemini IDs resolve to distinct official Standard records, Arg
   assert.match(official['gemini-4-argon'].note, /历史/);
 });
 
-test('new GLM and Qwen models use standard official USD prices, Kimi Flash is only a reference', async () => {
+test('GLM, Qwen and Kimi Flash use official USD standard prices', async () => {
   const { buildOfficialIndex, normalizeEntry } = await import('../scripts/lib/normalize.mjs');
   const { index } = buildOfficialIndex(JSON.parse(read('../data/official.json')));
   const entries = {
     'glm-5-4': [[1.4, 4.4, .26], 'official', 'https://docs.z.ai/guides/overview/pricing'],
     'qwen4-35b-a3b': [[.06, .36, .003], 'official', 'https://www.alibabacloud.com/help/en/model-studio/model-pricing'],
-    'kimi-k3-2-flash': [[.30, 1.20, .006], 'reference', 'https://openrouter.ai/moonshotai/kimi-k3.2-flash']
+    'kimi-k3-2-flash': [[.30, 1.20, .006], 'official', 'https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart']
   };
   for (const [id, [rates, source, url]] of Object.entries(entries)) {
     const info = index.get(id);
@@ -89,7 +89,7 @@ test('new GLM and Qwen models use standard official USD prices, Kimi Flash is on
     const html = compareMarkup(id, [row]);
     assert.match(html, source === 'reference' ? /OpenRouter 参考价/ : /官方直购价/);
     assert.ok(html.includes(url));
-    if (source === 'reference') assert.match(html, /自助 API 尚未开放/);
+    if (id === 'kimi-k3-2-flash') assert.match(html, /最低充值 ¥10/);
     if (id === 'qwen4-35b-a3b') assert.match(html, /新加坡 International/);
   }
 });
@@ -120,7 +120,7 @@ test('absolute USD rates convert exactly once, selected route conditions stay ou
 });
 
 test('each new provider uses explicit currency, source and unverified status', () => {
-  for (const id of ['302-ai','aihubmix-com','apimart-ai','deepinfra-com','openrouter-ai','ppio-com']) {
+  for (const id of ['302-ai','aihubmix-com','apimart-ai','deepinfra-com','openrouter-ai','ppio-com','bumo-cc','apiyi-com']) {
     const p = JSON.parse(read('../data/providers/'+id+'.json'));
     assert.ok(p.risk_flags.includes('unverified'));
     for (const [model, price] of Object.entries(p.models)) {
@@ -131,4 +131,28 @@ test('each new provider uses explicit currency, source and unverified status', (
       assert.ok(!price.conditional_quote || price.quote_condition);
     }
   }
+});
+
+test('new independent providers preserve standard, limited and fixed FX quote boundaries', async () => {
+  const { normalizeEntry, buildOfficialIndex } = await import('../scripts/lib/normalize.mjs');
+  const { index } = buildOfficialIndex(JSON.parse(read('../data/official.json')));
+  const bumo = JSON.parse(read('../data/providers/bumo-cc.json'));
+  const apiyi = JSON.parse(read('../data/providers/apiyi-com.json'));
+  const router = JSON.parse(read('../data/providers/openrouter-ai.json'));
+  const row = (station,id) => normalizeEntry({ station, modelId:id, model:models[id], stationModel:station.models[id],
+    official:index.get(id), fx:6.5, blend:{input:.7,output:.3},priceSource:'manual' }).row;
+  assert.deepEqual(row(bumo,'kimi-k3-2-flash').effective,{input:2,output:8,cache_read:.04});
+  assert.deepEqual(row(bumo,'glm-5-4').effective,{input:8,output:28,cache_read:2});
+  assert.equal(row(bumo,'deepseek-flash').conditional_quote,true);
+  assert.deepEqual(row(apiyi,'gpt-6.3-astra').effective,{input:56,output:280,cache_read:2.8});
+  assert.equal(row(apiyi,'gpt-6.3-astra').conditional_quote,true);
+  assert.deepEqual(row(apiyi,'deepseek-flash').effective,{input:1.68,output:6.72,cache_read:.0336});
+  assert.equal(row(router,'kimi-k3-2-flash').conditional_quote,true);
+  const html = compareMarkup('kimi-k3-2-flash',[row(bumo,'kimi-k3-2-flash'),row(router,'kimi-k3-2-flash')]);
+  const [ordinary, conditional] = html.split('有条件的报价 · 不参与上方排序');
+  assert.match(ordinary,/不墨 Router/);
+  assert.match(ordinary,/最低充值 ¥10/);
+  assert.doesNotMatch(ordinary,/OpenRouter/);
+  assert.match(conditional,/OpenRouter/);
+  assert.match(conditional,/最低购买/);
 });
