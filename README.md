@@ -32,6 +32,10 @@ Gemini 官方 Standard 价已补齐：[Gemini 4 Carbon](https://wunankun.github.
 
 12 月 31 日新增不墨 Router（[实时价目](https://router.bumo.cc/v1/models)，微信/支付宝最低充值 ¥10）及 API易（[实时价目](https://api.apiyi.com/api/pricing)，固定人民币结算 1:7、最低充值 ¥35）。不墨收录标准路线，折扣及峰谷价单独说明；API易只取 Default 1× 标准价，不叠加充值赠送。DeepSeek 官方 deepseek-flash 现为 V4.1 Flash 1214，保留旧 ID。Gemini 4 [官方缓存计价公告](https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes)：2027-01-12 起非 Batch 缓存写入按基础输入价 1.25 倍计费，读价仍为 0.05 倍，可关闭新写入；当前估算暂不预收未来费用。
 
+1 月 1 日补齐 [MiniMax M4](https://wunankun.github.io/token-radar/?model=minimax-m4)、[M4 Highspeed](https://wunankun.github.io/token-radar/?model=minimax-m4-highspeed)、[M3.1 Flash](https://wunankun.github.io/token-radar/?model=minimax-m3-1-flash) 的 [官方国际标准按量价](https://platform.minimax.io/docs/pricing/overview)，高速型号与普通型号独立，US Hosting 不混排。Kimi K2 系列官方称计划年底下线、已停止新用户开放；尚未验证退役完成，历史记录降低先验热度但保留。
+
+新增五家服务商公开报价（未实测扣费）：[宇枢 API](https://yushuapi.com/products/api) 固定人民币 ¥7.2/USD，支付宝 ¥10 起，附加系统指令也计输入、新充值不可退款；[APIMODELS](https://apimodels.app/zh) $10 起，Astra/Sol 单轮超过272K整次加价；[七牛云](https://www.qiniu.com/ai/models) 人民币按量，峰谷价分列，最低充值未核实；[Together AI](https://docs.together.ai/docs/serverless/models) 首次必须购买至少 $15；[Fireworks](https://fireworks.ai/pricing) 标准 Serverless 价，付费需要有效支付方式和账单地址，最低充值未核实。条目只录标准报价，充值赠送、Spot/Flex、长输入限制及额外系统前缀风险明确区分，OpenRouter 各线路仍只计一家。七牛 Conatus Free 属于另一融合模型的限时活动，不当成付费模型的 0 元价格。
+
 美元标价在 `data/providers/*.json` 保留 `currency: "USD"` 原始数字，构建按 config 汇率转换为人民币（默认 CNY 的旧行保持原含义）；来源链接指向具体价目页。没有缓存价的行显示未公布。
 
 ## 价格是怎么折算的

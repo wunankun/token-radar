@@ -1,0 +1,68 @@
+{
+  "id": "together-ai",
+  "name": "Together AI",
+  "kind": "aggregator",
+  "homepage": "https://www.together.ai/",
+  "pricing_url": "https://docs.together.ai/docs/serverless/models",
+  "first_seen": "2027-01-01",
+  "price_updated_at": "2027-01-01",
+  "status": "active",
+  "risk_flags": [
+    "unverified",
+    "prepaid-only"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "官方 Serverless 模型表与账单规则（https://docs.together.ai/docs/administration/billing）：首次购买至少 $15 才能创建 Key 和推理，后续 $5 起；免费赠金不算首充。美元余额预付；未验证地区/支付及实际扣费。",
+  "models": {
+    "deepseek-flash": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.24,
+      "output": 0.96,
+      "cache_read": 0.0048,
+      "pricing_url": "https://docs.together.ai/docs/serverless/models",
+      "quote_condition": "首笔至少 $15（之后 $5 起）；普通 Serverless，支付未实测",
+      "note": "API ID deepseek-ai/DeepSeek-V4.1-Flash-1214；FP4 标准档；Fast NVFP4 $0.48/1.92/0.0096，Spot $0.075/0.30/0.0015（工具调用/结构化未注明），US-only 上浮；不混排。"
+    },
+    "minimax-m3-1-flash": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.15,
+      "output": 0.6,
+      "cache_read": 0.015,
+      "pricing_url": "https://docs.together.ai/docs/serverless/models",
+      "quote_condition": "首笔至少 $15（之后 $5 起）；普通 Serverless，支付未实测",
+      "note": "API ID MiniMaxAI/MiniMax-M3.1-Flash；NVFP4 标准档；US-only 单独计价。"
+    },
+    "glm-5-3": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.26,
+      "output": 3.96,
+      "cache_read": 0.234,
+      "pricing_url": "https://docs.together.ai/docs/serverless/models",
+      "quote_condition": "首笔至少 $15（之后 $5 起）；普通 Serverless，支付未实测",
+      "note": "API ID zai-org/GLM-5.3；FP4 标准档；US-only 另计。"
+    },
+    "glm-5-3-flash": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.15,
+      "output": 0.5,
+      "cache_read": 0.03,
+      "pricing_url": "https://docs.together.ai/docs/serverless/models",
+      "quote_condition": "首笔至少 $15（之后 $5 起）；普通 Serverless，支付未实测",
+      "note": "API ID zai-org/GLM-5.3-Flash；FP4 标准档；US-only 另计。"
+    },
+    "kimi-k3-1-pro": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.2,
+      "pricing_url": "https://docs.together.ai/docs/serverless/models",
+      "quote_condition": "首笔至少 $15（之后 $5 起）；普通 Serverless，支付未实测",
+      "note": "API ID moonshotai/Kimi-K3.1-Pro；NVFP4 标准档；US-only 另计。"
+    }
+  }
+}

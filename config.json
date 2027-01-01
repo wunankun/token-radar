@@ -6,10 +6,10 @@
     "locale": "zh-CN"
   },
   "fx": {
-    "usd_cny": 6.6711,
-    "as_of": "2026-11-25",
+    "usd_cny": 6.6641,
+    "as_of": "2026-12-31",
     "source": "fawazahmed0/currency-api",
-    "fetched_at": "2026-11-26T16:17:06.803Z"
+    "fetched_at": "2027-01-01T01:52:47.181Z"
   },
   "blend": {
     "input": 0.7,

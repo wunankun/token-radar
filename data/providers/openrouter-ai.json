@@ -5,7 +5,7 @@
   "homepage": "https://openrouter.ai/",
   "pricing_url": "https://openrouter.ai/pricing",
   "first_seen": "2026-12-30",
-  "price_updated_at": "2026-12-31",
+  "price_updated_at": "2027-01-01",
   "status": "active",
   "risk_flags": [
     "unverified"
@@ -111,6 +111,28 @@
       "quote_condition": "Modal / Moonshot AI Standard 挂牌价；最低购买 $5 credits，充值费另计",
       "conditional_quote": true,
       "note": "两个上游同价但只计为一家 OpenRouter；暂不支持 1 小时缓存档。"
+    },
+    "minimax-m4": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.8,
+      "output": 3.1,
+      "cache_read": 0.05,
+      "pricing_url": "https://openrouter.ai/minimax/minimax-m4",
+      "quote_condition": "Fireworks / Modal 标准路线；最低购买 $5 credits，充值费另计",
+      "note": "平台有多个上游，仍只算一家 OpenRouter；MiniMax provisional 路线未采用。",
+      "conditional_quote": true
+    },
+    "minimax-m3-1-flash": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.15,
+      "output": 0.6,
+      "cache_read": 0.015,
+      "pricing_url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "quote_condition": "Fireworks / Together 标准路线；最低购买 $5 credits，充值费另计",
+      "note": "平台还有不同价格的上游与优惠路线，不能当同一报价。",
+      "conditional_quote": true
     }
   }
 }

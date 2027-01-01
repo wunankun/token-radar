@@ -156,3 +156,75 @@ test('new independent providers preserve standard, limited and fixed FX quote bo
   assert.match(conditional,/OpenRouter/);
   assert.match(conditional,/最低购买/);
 });
+
+test('MiniMax pay-as-you-go official rates and variants are distinct', async () => {
+  const { buildOfficialIndex } = await import('../scripts/lib/normalize.mjs');
+  const { index } = buildOfficialIndex(JSON.parse(read('../data/official.json')));
+  for (const [id,rates] of Object.entries({
+    'minimax-m4':[.8,3.1,.05],
+    'minimax-m4-highspeed':[1.6,6.2,.1],
+    'minimax-m3-1-flash':[.15,.6,.015]
+  })) {
+    const o = index.get(id);
+    assert.equal(o.provider,'minimax');
+    assert.deepEqual([o.usd.input,o.usd.output,o.usd.cache_read],rates);
+    assert.equal(o.source,'official');
+    assert.equal(models[id].official.model,id);
+    assert.equal(models[id].context,1000000);
+  }
+});
+
+test('new providers keep price source, original currency and conditions; conditional quotes never outrank ordinary', async () => {
+  const { buildOfficialIndex, normalizeEntry } = await import('../scripts/lib/normalize.mjs');
+  const { index } = buildOfficialIndex(JSON.parse(read('../data/official.json')));
+  const providers = {};
+  for (const id of ['yushuapi-com','apimodels-app','qiniu-com','together-ai','fireworks-ai']) {
+    const p = providers[id] = JSON.parse(read('../data/providers/'+id+'.json'));
+    assert.ok(p.risk_flags.includes('unverified'));
+    assert.match(p.price_source_label,/未实测/);
+    for (const [model,quote] of Object.entries(p.models)) {
+      assert.ok(models[model]);
+      assert.ok(['USD','CNY'].includes(quote.currency));
+      assert.match(quote.pricing_url,/^https:\/\//);
+      assert.ok(quote.input>0 && quote.output>0 && quote.cache_read>=0);
+      assert.ok(quote.quote_condition);
+    }
+  }
+  function row(p,id,fx=6.5) {
+    const station=providers[p];
+    const {row,error}=normalizeEntry({station,modelId:id,model:models[id],stationModel:station.models[id],official:index.get(id),fx,blend:{input:.7,output:.3},priceSource:'manual'});
+    assert.equal(error,undefined);
+    return row;
+  }
+  const y=row('yushuapi-com','gpt-6.3-astra',6.5);
+  assert.deepEqual(y.effective,{input:57.6,output:288,cache_read:2.88});
+  assert.deepEqual(row('yushuapi-com','gpt-6.3-astra',7).effective,y.effective);
+  const a=row('apimodels-app','gpt-6.3-astra');
+  assert.deepEqual(a.effective,{input:26,output:130,cache_read:1.3});
+  const html=compareMarkup('gpt-6.3-astra',[a,y,{station:{id:'normal',name:'普通测试站'},effective:{input:30,output:150}}]);
+  const [ranked,conditional]=html.split('有条件的报价 · 不参与上方排序');
+  assert.match(ranked,/普通测试站/);
+  assert.doesNotMatch(ranked,/宇枢|APIMODELS/);
+  assert.match(conditional,/宇枢/);
+  assert.match(conditional,/APIMODELS/);
+  assert.match(conditional,/272K/);
+  assert.match(conditional,/最低充值/);
+  const q=row('qiniu-com','deepseek-flash');
+  assert.equal(q.conditional_quote,true);
+  assert.deepEqual(q.effective,{input:2,output:8,cache_read:.04});
+  assert.equal(row('qiniu-com','kimi-k3-2-flash').conditional_quote,false);
+  assert.deepEqual(row('qiniu-com','minimax-m4').effective,{input:5,output:20,cache_read:.3});
+  const t=row('together-ai','deepseek-flash');
+  assert.deepEqual(t.effective,{input:1.56,output:6.24,cache_read:.0312});
+  assert.match(t.quote_condition,/\$15/);
+  const f=row('fireworks-ai','deepseek-flash');
+  assert.deepEqual(f.effective,{input:.975,output:3.9,cache_read:.0195});
+  assert.equal(f.conditional_quote,true);
+  const market=compareMarkup('deepseek-flash',[q,t,f]);
+  const [standard,limited]=market.split('有条件的报价 · 不参与上方排序');
+  assert.match(standard,/Together AI/);
+  assert.doesNotMatch(standard,/七牛云|Fireworks AI/);
+  assert.match(limited,/七牛云/);
+  assert.match(limited,/Fireworks AI/);
+  assert.match(limited,/最低充值未核实/);
+});

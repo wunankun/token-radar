@@ -1,0 +1,68 @@
+{
+  "id": "qiniu-com",
+  "name": "七牛云",
+  "kind": "aggregator",
+  "homepage": "https://www.qiniu.com/ai",
+  "pricing_url": "https://www.qiniu.com/ai/models",
+  "first_seen": "2027-01-01",
+  "price_updated_at": "2027-01-01",
+  "status": "active",
+  "risk_flags": [
+    "unverified"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "公开模型卡与计费文档（https://developer.qiniu.com/products/aitokenapi/0-ai-token-api-pricing）：按量，余额不足暂停；首次充值最低额未核实。新客300万资源包用尽后可能产生费用；独立 Conatus Free 活动不是这些付费模型的单价，不混排。",
+  "models": {
+    "deepseek-flash": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 2,
+      "output": 8,
+      "cache_read": 0.04,
+      "pricing_url": "https://www.qiniu.com/ai/model/deepseek/deepseek-v4.1-flash-1214",
+      "quote_condition": "峰时档，闲时另价；余额须充足，最低充值未核实",
+      "note": "API ID deepseek/deepseek-v4.1-flash-1214；峰时工作日北京时间9–12、14–18；闲时输入/输出/缓存读 ¥1/4/0.02，周末全天闲时；该模型页未明确法定节假日。 不含新客赠送资源包。",
+      "conditional_quote": true
+    },
+    "glm-5-4": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 8,
+      "output": 28,
+      "cache_read": 2,
+      "pricing_url": "https://www.qiniu.com/ai/model/z-ai/glm-5.4",
+      "quote_condition": "按量后付；余额须充足，最低充值未核实",
+      "note": "API ID z-ai/glm-5.4；标准按量。 不含新客赠送资源包。"
+    },
+    "kimi-k3-2-flash": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 2,
+      "output": 8,
+      "cache_read": 0.04,
+      "pricing_url": "https://www.qiniu.com/ai/model/moonshotai/kimi-k3.2-flash",
+      "quote_condition": "按量后付；余额须充足，最低充值未核实",
+      "note": "API ID moonshotai/kimi-k3.2-flash；模型卡与公开模型广场核对；另5分钟缓存创建 ¥2/M、1小时 ¥4/M。不含新客赠送资源包。"
+    },
+    "minimax-m4": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 5,
+      "output": 20,
+      "cache_read": 0.3,
+      "pricing_url": "https://www.qiniu.com/ai/model/minimax/minimax-m4",
+      "quote_condition": "按量后付；余额须充足，最低充值未核实",
+      "note": "API ID minimax/minimax-m4；标准按量。 不含新客赠送资源包。"
+    },
+    "minimax-m3-1-flash": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 1,
+      "output": 4,
+      "cache_read": 0.1,
+      "pricing_url": "https://www.qiniu.com/ai/model/minimax/minimax-m3.1-flash",
+      "quote_condition": "按量后付；余额须充足，最低充值未核实",
+      "note": "API ID minimax/minimax-m3.1-flash；标准按量。 不含新客赠送资源包。"
+    }
+  }
+}

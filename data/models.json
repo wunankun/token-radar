@@ -339,7 +339,7 @@
   "kimi-k2-7-code": {
     "label": "Kimi K2.7 Code",
     "vendor": "Moonshot",
-    "popularity": 64,
+    "popularity": 20,
     "context": 262144,
     "official": {
       "provider": "moonshot",
@@ -352,7 +352,7 @@
   "kimi-k2-6": {
     "label": "Kimi K2.6",
     "vendor": "Moonshot",
-    "popularity": 58,
+    "popularity": 20,
     "context": 262144,
     "official": {
       "provider": "moonshot",
@@ -365,7 +365,7 @@
   "kimi-k2-5": {
     "label": "Kimi K2.5",
     "vendor": "Moonshot",
-    "popularity": 55,
+    "popularity": 20,
     "context": 262144,
     "official": {
       "provider": "moonshot",
@@ -721,6 +721,49 @@
     },
     "aliases": [
       "qwen4-35b-a3b"
+    ]
+  },
+  "minimax-m4": {
+    "label": "MiniMax M4",
+    "vendor": "MiniMax",
+    "popularity": 86,
+    "context": 1000000,
+    "official": {
+      "provider": "minimax",
+      "model": "minimax-m4"
+    },
+    "aliases": [
+      "minimax-m4",
+      "minimax/minimax-m4"
+    ]
+  },
+  "minimax-m4-highspeed": {
+    "label": "MiniMax M4 Highspeed",
+    "vendor": "MiniMax",
+    "popularity": 75,
+    "context": 1000000,
+    "official": {
+      "provider": "minimax",
+      "model": "minimax-m4-highspeed"
+    },
+    "aliases": [
+      "minimax-m4-highspeed",
+      "minimax/minimax-m4-highspeed"
+    ]
+  },
+  "minimax-m3-1-flash": {
+    "label": "MiniMax M3.1 Flash",
+    "vendor": "MiniMax",
+    "popularity": 80,
+    "context": 1000000,
+    "official": {
+      "provider": "minimax",
+      "model": "minimax-m3-1-flash"
+    },
+    "aliases": [
+      "minimax-m3-1-flash",
+      "minimax-m3.1-flash",
+      "minimax/minimax-m3.1-flash"
     ]
   }
 }

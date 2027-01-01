@@ -509,6 +509,40 @@
           "cache_read": 0.1
         }
       }
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax 官方",
+      "homepage": "https://platform.minimax.io/",
+      "pricing_url": "https://platform.minimax.io/docs/pricing/overview",
+      "currency": "USD",
+      "verified_at": "2027-01-01",
+      "models": {
+        "minimax-m4": {
+          "input": 0.8,
+          "output": 3.1,
+          "cache_read": 0.05,
+          "source": "official",
+          "verified_at": "2027-01-01",
+          "note": "国际平台按量标准价；API ID MiniMax-M4，1M 上下文。US Hosting by partners、订阅和其他服务档另计。"
+        },
+        "minimax-m4-highspeed": {
+          "input": 1.6,
+          "output": 6.2,
+          "cache_read": 0.1,
+          "source": "official",
+          "verified_at": "2027-01-01",
+          "note": "国际平台按量标准价；API ID MiniMax-M4-Highspeed，1M 上下文。US Hosting by partners、订阅和其他服务档另计。Highspeed 独立型号，非普通 M4 报价。"
+        },
+        "minimax-m3-1-flash": {
+          "input": 0.15,
+          "output": 0.6,
+          "cache_read": 0.015,
+          "source": "official",
+          "verified_at": "2027-01-01",
+          "note": "国际平台按量标准价；API ID MiniMax-M3.1-Flash，1M 上下文。US Hosting by partners、订阅和其他服务档另计。"
+        }
+      }
     }
   ]
 }

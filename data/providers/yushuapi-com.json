@@ -1,0 +1,118 @@
+{
+  "id": "yushuapi-com",
+  "name": "宇枢 API",
+  "kind": "aggregator",
+  "homepage": "https://yushuapi.com/",
+  "pricing_url": "https://yushuapi.com/products/api",
+  "first_seen": "2027-01-01",
+  "price_updated_at": "2027-01-01",
+  "status": "active",
+  "risk_flags": [
+    "unverified",
+    "no-refund",
+    "prepaid-only"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "公开模型价目及用户协议（https://yushuapi.com/user-agreement）交叉核对；人民币固定 ¥7.2/USD；支付宝 ¥10 起充，新充值不退款，未叠加赠送/折扣。平台自述非厂商授权，计入固定系统指令，普通用户额外消耗与扣费未实测。",
+  "models": {
+    "claude-sonnet-5-6": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 14.4,
+      "output": 72.0,
+      "cache_read": 0.72,
+      "pricing_url": "https://yushuapi.com/products/api",
+      "quote_condition": "最低实付 ¥10；附加系统指令另计输入、实际账单未核实",
+      "note": "API ID claude-sonnet-5-6；原价 USD 2/10/0.1/M（输入/输出/缓存读）；支付宝固定按 ¥7.2/USD 结算。平台附加系统指令也计输入，长度未公布，不计首充及后续充值折扣；新充值余额不退款。",
+      "conditional_quote": true
+    },
+    "claude-opus-5-6": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 28.8,
+      "output": 144.0,
+      "cache_read": 1.44,
+      "pricing_url": "https://yushuapi.com/products/api",
+      "quote_condition": "最低实付 ¥10；附加系统指令另计输入、实际账单未核实",
+      "note": "API ID claude-opus-5-6；原价 USD 4/20/0.2/M（输入/输出/缓存读）；支付宝固定按 ¥7.2/USD 结算。平台附加系统指令也计输入，长度未公布，不计首充及后续充值折扣；新充值余额不退款。",
+      "conditional_quote": true
+    },
+    "claude-fable-5-2": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 57.6,
+      "output": 288.0,
+      "cache_read": 1.44,
+      "pricing_url": "https://yushuapi.com/products/api",
+      "quote_condition": "最低实付 ¥10；附加系统指令另计输入、实际账单未核实",
+      "note": "API ID claude-fable-5-2；原价 USD 8/40/0.2/M（输入/输出/缓存读）；支付宝固定按 ¥7.2/USD 结算。平台附加系统指令也计输入，长度未公布，不计首充及后续充值折扣；新充值余额不退款。",
+      "conditional_quote": true
+    },
+    "gemini-4-hydrogen": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 10.8,
+      "output": 54.0,
+      "cache_read": 0.54,
+      "pricing_url": "https://yushuapi.com/products/api",
+      "quote_condition": "最低实付 ¥10；附加系统指令另计输入、实际账单未核实",
+      "note": "API ID gemini-4-hydrogen；原价 USD 1.5/7.5/0.075/M（输入/输出/缓存读）；支付宝固定按 ¥7.2/USD 结算。平台附加系统指令也计输入，长度未公布，不计首充及后续充值折扣；新充值余额不退款。",
+      "conditional_quote": true
+    },
+    "gemini-4-neon": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 21.6,
+      "output": 108.0,
+      "cache_read": 1.08,
+      "pricing_url": "https://yushuapi.com/products/api",
+      "quote_condition": "最低实付 ¥10；附加系统指令另计输入、实际账单未核实",
+      "note": "API ID gemini-4-neon；原价 USD 3/15/0.15/M（输入/输出/缓存读）；支付宝固定按 ¥7.2/USD 结算。平台附加系统指令也计输入，长度未公布，不计首充及后续充值折扣；新充值余额不退款。",
+      "conditional_quote": true
+    },
+    "gemini-4-carbon": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 28.8,
+      "output": 144.0,
+      "cache_read": 1.44,
+      "pricing_url": "https://yushuapi.com/products/api",
+      "quote_condition": "最低实付 ¥10；附加系统指令另计输入、实际账单未核实",
+      "note": "API ID gemini-4-carbon；原价 USD 4/20/0.2/M（输入/输出/缓存读）；支付宝固定按 ¥7.2/USD 结算。平台附加系统指令也计输入，长度未公布，不计首充及后续充值折扣；新充值余额不退款。",
+      "conditional_quote": true
+    },
+    "gpt-6.1-terra": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 3.6,
+      "output": 18.0,
+      "cache_read": 0.18,
+      "pricing_url": "https://yushuapi.com/products/api",
+      "quote_condition": "最低实付 ¥10；附加系统指令另计输入、实际账单未核实",
+      "note": "API ID gpt-6.1-terra；原价 USD 0.5/2.5/0.025/M（输入/输出/缓存读）；支付宝固定按 ¥7.2/USD 结算。平台附加系统指令也计输入，长度未公布，不计首充及后续充值折扣；新充值余额不退款。长输入分档规则未核实。",
+      "conditional_quote": true
+    },
+    "gpt-6.2-sol": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 14.4,
+      "output": 72.0,
+      "cache_read": 0.72,
+      "pricing_url": "https://yushuapi.com/products/api",
+      "quote_condition": "最低实付 ¥10；附加系统指令另计输入、实际账单未核实",
+      "note": "API ID gpt-6.2-sol；原价 USD 2/10/0.1/M（输入/输出/缓存读）；支付宝固定按 ¥7.2/USD 结算。平台附加系统指令也计输入，长度未公布，不计首充及后续充值折扣；新充值余额不退款。长输入分档规则未核实。",
+      "conditional_quote": true
+    },
+    "gpt-6.3-astra": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 57.6,
+      "output": 288.0,
+      "cache_read": 2.88,
+      "pricing_url": "https://yushuapi.com/products/api",
+      "quote_condition": "最低实付 ¥10；附加系统指令另计输入、实际账单未核实",
+      "note": "API ID gpt-6.3-astra；原价 USD 8/40/0.4/M（输入/输出/缓存读）；支付宝固定按 ¥7.2/USD 结算。平台附加系统指令也计输入，长度未公布，不计首充及后续充值折扣；新充值余额不退款。长输入分档规则未核实。",
+      "conditional_quote": true
+    }
+  }
+}

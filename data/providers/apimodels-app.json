@@ -1,0 +1,111 @@
+{
+  "id": "apimodels-app",
+  "name": "APIMODELS",
+  "kind": "aggregator",
+  "homepage": "https://apimodels.app/zh",
+  "pricing_url": "https://apimodels.app/zh",
+  "first_seen": "2027-01-01",
+  "price_updated_at": "2027-01-01",
+  "status": "active",
+  "risk_flags": [
+    "unverified",
+    "prepaid-only"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "模型独立价目，按美元余额计；最低 $10，支付宝/PayPal/银行卡等，供应商称免认证、无月费；实际支付汇率、资格及扣费未实测。自动切换上游，不保证实际模型或可用率；不折入充值优惠。",
+  "models": {
+    "gpt-6.3-astra": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2,
+      "pricing_url": "https://apimodels.app/zh/models/gpt-6.3-astra",
+      "quote_condition": "单轮输入 ≤272K，最低充值 $10",
+      "note": "API ID gpt-6.3-astra；单轮输入 ≤272K；超出后整次请求输入/输出/缓存读分别 $8/30/0.40 每百万；无 Batch/Fast。 不计充值赠送。",
+      "conditional_quote": true
+    },
+    "gpt-6.2-sol": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1,
+      "output": 5,
+      "cache_read": 0.05,
+      "pricing_url": "https://apimodels.app/zh/models/gpt-6.2-sol",
+      "quote_condition": "单轮输入 ≤272K，最低充值 $10",
+      "note": "API ID gpt-6.2-sol；单轮输入 ≤272K；超出后整次请求输入/输出/缓存读分别 $2/7.5/0.10 每百万；无 Batch/Fast。 不计充值赠送。",
+      "conditional_quote": true
+    },
+    "claude-sonnet-5-6": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.2,
+      "output": 6,
+      "cache_read": 0.06,
+      "pricing_url": "https://apimodels.app/zh/models/claude-sonnet-5-6",
+      "quote_condition": "最低充值 $10（支持支付宝）；公开标准价，支付未测试",
+      "note": "API ID claude-sonnet-5-6；缓存写入 $1.50/M，未计入无缓存示例。 不计充值赠送。"
+    },
+    "claude-opus-5-6": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 2.4,
+      "output": 12,
+      "cache_read": 0.12,
+      "pricing_url": "https://apimodels.app/zh/models/claude-opus-5-6",
+      "quote_condition": "最低充值 $10（支持支付宝）；公开标准价，支付未测试",
+      "note": "API ID claude-opus-5-6；缓存写入 $3/M，未计入无缓存示例。 不计充值赠送。"
+    },
+    "claude-fable-5-2": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 4.8,
+      "output": 24,
+      "cache_read": 0.12,
+      "pricing_url": "https://apimodels.app/zh/models/claude-fable-5-2",
+      "quote_condition": "最低充值 $10（支持支付宝）；公开标准价，支付未测试",
+      "note": "API ID claude-fable-5-2；5分钟及1小时缓存写入均 $6/M，未计入无缓存示例。 不计充值赠送。"
+    },
+    "gemini-4-neon": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.8,
+      "output": 9,
+      "cache_read": 0.09,
+      "pricing_url": "https://apimodels.app/zh/models/gemini-4-neon",
+      "quote_condition": "最低充值 $10（支持支付宝）；公开标准价，支付未测试",
+      "note": "API ID gemini-4-neon；全上下文一档价，隐式缓存；工具调用及结构化输出等供应商未验证。 不计充值赠送。"
+    },
+    "gemini-4-carbon": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 2.2,
+      "output": 11,
+      "cache_read": 0.11,
+      "pricing_url": "https://apimodels.app/zh/models/gemini-4-carbon",
+      "quote_condition": "最低充值 $10（支持支付宝）；公开标准价，支付未测试",
+      "note": "API ID gemini-4-carbon；全上下文一档价，隐式缓存。 不计充值赠送。"
+    },
+    "gemini-4-hydrogen": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.825,
+      "output": 4.125,
+      "cache_read": 0.04125,
+      "pricing_url": "https://apimodels.app/zh/models/gemini-4-hydrogen",
+      "quote_condition": "最低充值 $10（支持支付宝）；公开标准价，支付未测试",
+      "note": "API ID gemini-4-hydrogen；全上下文一档价，隐式缓存。 不计充值赠送。"
+    },
+    "minimax-m4": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.8,
+      "output": 3.1,
+      "cache_read": 0.05,
+      "pricing_url": "https://apimodels.app/zh/models/minimax-m4",
+      "quote_condition": "系统前缀额外计量待核实，最低充值 $10",
+      "note": "API ID minimax-m4；模型单价与国际官价相同；供应商称每次加约200 tokens 系统前缀。额外计费未独立核实。 不计充值赠送。",
+      "conditional_quote": true
+    }
+  }
+}

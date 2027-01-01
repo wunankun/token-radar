@@ -1,0 +1,73 @@
+{
+  "id": "fireworks-ai",
+  "name": "Fireworks AI",
+  "kind": "aggregator",
+  "homepage": "https://fireworks.ai/",
+  "pricing_url": "https://fireworks.ai/pricing",
+  "first_seen": "2027-01-01",
+  "price_updated_at": "2027-01-01",
+  "status": "active",
+  "risk_flags": [
+    "unverified",
+    "prepaid-only"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "官方模型卡、Serverless 价格及账单文档（https://docs.fireworks.ai/faq-new/billing-pricing/how-does-billing-and-credit-usage-work）；付费需有效支付方式及账单地址，最低充值未核实。Flex/Spot/Priority 独立档位，未混入标准价。",
+  "models": {
+    "deepseek-flash": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.15,
+      "output": 0.6,
+      "cache_read": 0.003,
+      "pricing_url": "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash-1214",
+      "quote_condition": "标准 Serverless；付费需有效支付方式及账单地址，最低充值未核实",
+      "note": "API ID accounts/fireworks/models/deepseek-v4p1-flash-1214；Standard；Flex 输入 $0.075/M、命中缓存免费、输出 $0.60/M，较慢；Spot 需能接受容量限流，均非本行。 地区及支付资格未测试。",
+      "conditional_quote": true
+    },
+    "kimi-k3-2-flash": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.3,
+      "output": 1.2,
+      "cache_read": 0.006,
+      "pricing_url": "https://fireworks.ai/models/fireworks/kimi-k3p2-flash",
+      "quote_condition": "标准 Serverless；付费需有效支付方式及账单地址，最低充值未核实",
+      "note": "API ID accounts/fireworks/models/kimi-k3p2-flash；Standard。 地区及支付资格未测试。",
+      "conditional_quote": true
+    },
+    "glm-5-4": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.4,
+      "output": 4.4,
+      "cache_read": 0.26,
+      "pricing_url": "https://fireworks.ai/models/fireworks/glm-5p4",
+      "quote_condition": "标准 Serverless；付费需有效支付方式及账单地址，最低充值未核实",
+      "note": "API ID accounts/fireworks/models/glm-5p4；Standard。 地区及支付资格未测试。",
+      "conditional_quote": true
+    },
+    "minimax-m4": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.8,
+      "output": 3.1,
+      "cache_read": 0.05,
+      "pricing_url": "https://fireworks.ai/models/fireworks/minimax-m4",
+      "quote_condition": "标准 Serverless；付费需有效支付方式及账单地址，最低充值未核实",
+      "note": "API ID accounts/fireworks/models/minimax-m4；Standard；Priority $1.20/4.65/0.075。 地区及支付资格未测试。",
+      "conditional_quote": true
+    },
+    "minimax-m3-1-flash": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.15,
+      "output": 0.6,
+      "cache_read": 0.015,
+      "pricing_url": "https://fireworks.ai/models/fireworks/minimax-m3p1-flash",
+      "quote_condition": "标准 Serverless；付费需有效支付方式及账单地址，最低充值未核实",
+      "note": "API ID accounts/fireworks/models/minimax-m3p1-flash；Standard。 地区及支付资格未测试。",
+      "conditional_quote": true
+    }
+  }
+}
