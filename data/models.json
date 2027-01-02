@@ -765,5 +765,19 @@
       "minimax-m3.1-flash",
       "minimax/minimax-m3.1-flash"
     ]
+  },
+  "grok-5-beta": {
+    "label": "Grok 5 Beta（企业限权）",
+    "vendor": "SpaceXSI",
+    "popularity": 65,
+    "context": 576000,
+    "official": {
+      "provider": "spacexsi",
+      "model": "grok-5-beta"
+    },
+    "aliases": [
+      "grok-5-beta",
+      "grok 5 beta"
+    ]
   }
 }

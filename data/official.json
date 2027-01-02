@@ -363,7 +363,19 @@
           "source": "official",
           "pricing_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
           "verified_at": "2026-12-30",
-          "note": "阿里云 Model Studio 新加坡 International 按量标准美元价；缓存写入 5 分钟 $0.075/M、1 小时 $0.12/M。中国北京另以人民币计价，输入¥0.4/M、输出¥2.4/M、缓存命中¥0.02/M；其他地域与部署范围可能不同，不混用。"
+          "note": "阿里云 Model Studio 新加坡 International 按量标准美元价；缓存写入 5 分钟 $0.075/M、1 小时 $0.12/M。中国北京另以人民币计价，输入¥0.4/M、输出¥2.4/M、缓存命中¥0.02/M；其他地域与部署范围可能不同，不混用。",
+          "extra_references": [
+            {
+              "label": "千问AI平台 中国大陆（华北2）官方标准价",
+              "currency": "CNY",
+              "input": 0.4,
+              "output": 2.4,
+              "cache_read": 0.02,
+              "pricing_url": "https://platform.qianwenai.com/docs/models/qwen4-35b-a3b",
+              "verified_at": "2027-01-02",
+              "note": "北京原价；显式缓存创建5m ¥0.50/M、1h ¥0.80/M，缓存命中 ¥0.02/M。其他地域有独立费率；最低充值未核实。"
+            }
+          ]
         }
       }
     },
@@ -524,7 +536,19 @@
           "cache_read": 0.05,
           "source": "official",
           "verified_at": "2027-01-01",
-          "note": "国际平台按量标准价；API ID MiniMax-M4，1M 上下文。US Hosting by partners、订阅和其他服务档另计。"
+          "note": "国际平台按量标准价；API ID MiniMax-M4，1M 上下文。US Hosting by partners、订阅和其他服务档另计。",
+          "extra_references": [
+            {
+              "label": "MiniMax 中国大陆官方标准价",
+              "currency": "CNY",
+              "input": 5,
+              "output": 20,
+              "cache_read": 0.3,
+              "pricing_url": "https://platform.minimax.cn/docs/pricing/overview",
+              "verified_at": "2027-01-02",
+              "note": "原币人民币；最低充值未核实，未实测。"
+            }
+          ]
         },
         "minimax-m4-highspeed": {
           "input": 1.6,
@@ -532,7 +556,19 @@
           "cache_read": 0.1,
           "source": "official",
           "verified_at": "2027-01-01",
-          "note": "国际平台按量标准价；API ID MiniMax-M4-Highspeed，1M 上下文。US Hosting by partners、订阅和其他服务档另计。Highspeed 独立型号，非普通 M4 报价。"
+          "note": "国际平台按量标准价；API ID MiniMax-M4-Highspeed，1M 上下文。US Hosting by partners、订阅和其他服务档另计。Highspeed 独立型号，非普通 M4 报价。",
+          "extra_references": [
+            {
+              "label": "MiniMax 中国大陆官方标准价",
+              "currency": "CNY",
+              "input": 10,
+              "output": 40,
+              "cache_read": 0.6,
+              "pricing_url": "https://platform.minimax.cn/docs/pricing/overview",
+              "verified_at": "2027-01-02",
+              "note": "原币人民币；最低充值未核实，未实测。"
+            }
+          ]
         },
         "minimax-m3-1-flash": {
           "input": 0.15,
@@ -540,7 +576,38 @@
           "cache_read": 0.015,
           "source": "official",
           "verified_at": "2027-01-01",
-          "note": "国际平台按量标准价；API ID MiniMax-M3.1-Flash，1M 上下文。US Hosting by partners、订阅和其他服务档另计。"
+          "note": "国际平台按量标准价；API ID MiniMax-M3.1-Flash，1M 上下文。US Hosting by partners、订阅和其他服务档另计。",
+          "extra_references": [
+            {
+              "label": "MiniMax 中国大陆官方标准价",
+              "currency": "CNY",
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "pricing_url": "https://platform.minimax.cn/docs/pricing/overview",
+              "verified_at": "2027-01-02",
+              "note": "原币人民币；最低充值未核实，未实测。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "spacexsi",
+      "name": "SpaceXSI 官方",
+      "homepage": "https://docs.grok.com/",
+      "pricing_url": "https://docs.grok.com/developers/models/grok-5-beta",
+      "currency": "USD",
+      "verified_at": "2027-01-02",
+      "models": {
+        "grok-5-beta": {
+          "input": 1,
+          "output": 3,
+          "cache_read": 0.1,
+          "source": "official",
+          "reference_label": "Grok 5 Beta 官价（限受邀企业，非普通可购）",
+          "verified_at": "2027-01-02",
+          "note": "仅已获准企业团队可访问 API；Beta 期间五折，单轮输入 <256K：$1/$3/$0.10/M（输入/输出/缓存读）；≥256K 整次请求 $2/$6/$0.20/M。原价为对应 Beta 价的 2 倍。普通订阅、API 权限和 Beta 截止日不作推定。未实测。"
         }
       }
     }

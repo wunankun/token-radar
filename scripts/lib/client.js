@@ -205,7 +205,7 @@
     var label;
     if (r.station.price_source_label) label = esc(r.station.price_source_label);
     else if (r.price_source === 'reference') label = 'OpenRouter 基准价';
-    else if (r.station.kind === 'official' || r.price_source === 'official') label = '官方计费页';
+    else if (r.station.kind === 'official' || r.price_source === 'official') label = r.reference_label ? esc(r.reference_label) : '官方计费页';
     else if (r.price_source === 'auto') label = '<span class="auto">自动抓取</span>';
     else label = '人工录入（未实测）';
     return '<span class="src" title="' + esc(tip) + '">' + label + '</span>';

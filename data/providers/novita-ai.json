@@ -1,0 +1,53 @@
+{
+  "id": "novita-ai",
+  "name": "Novita AI",
+  "kind": "aggregator",
+  "homepage": "https://novita.ai/",
+  "pricing_url": "https://novita.ai/pricing",
+  "first_seen": "2027-01-02",
+  "price_updated_at": "2027-01-02",
+  "status": "active",
+  "risk_flags": [
+    "unverified"
+  ],
+  "price_source_label": "公开报价（未实测）",
+  "note": "Serverless 按实际 token 付费；Batch 优惠与 Dedicated Endpoint 不混用。官网公开注册、API Key 路径；最低充值、当前支付方式及实际账户资格未核实。",
+  "models": {
+    "qwen4-35b-a3b": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.057,
+      "output": 0.339,
+      "cache_read": 0.02,
+      "pricing_url": "https://novita.ai/models/model-detail/qwen-qwen4-35b-a3b",
+      "note": "API ID qwen/qwen4-35b-a3b，Novita-Hosted Serverless；缓存写入5m $0.071/M、1h $0.113/M。"
+    },
+    "deepseek-flash": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 0.3,
+      "output": 1.2,
+      "cache_read": 0.006,
+      "pricing_url": "https://blogs.novita.ai/deepseek-v4-1-flash-1214-on-novita-ai/",
+      "note": "精确 1214 版；官方介绍与当日 Serverless 价目表一致，未见峰谷限制。"
+    },
+    "glm-5-4": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 1.4,
+      "output": 4.4,
+      "cache_read": 0.26,
+      "pricing_url": "https://novita.ai/models/model-detail/zai-org-glm-5.4",
+      "note": "API ID zai-org/glm-5.4，1M 上下文。"
+    },
+    "kimi-k3-1-pro": {
+      "mode": "absolute",
+      "currency": "USD",
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.2,
+      "pricing_url": "https://novita.ai/pricing?sandbox=1",
+      "note": "普通 Pro 非 Highspeed；缓存写入5m $2/M、1h $4/M。"
+    }
+  }
+}

@@ -79,6 +79,7 @@ ${css}
       <span>站点 <b>${meta.counts.stations}</b></span>
       <span>价格行 <b>${meta.counts.rows}</b></span>
       <span>汇率 <b>${esc(meta.fx.usd_cny)}</b></span>
+      ${meta.free_offers?.length ? '<span><a href="#free-offers">免费额度</a></span>' : ''}
       <span><a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">GitHub</a></span>
     </div>
 
@@ -115,6 +116,20 @@ ${css}
     <p id="qc-status" class="qc-hint" aria-live="polite"></p>
     <div id="qc-results"></div>
   </main>
+
+  ${meta.free_offers?.length ? `<section id="free-offers" class="qc qc-free" aria-labelledby="free-heading">
+    <h2 id="free-heading">免费 API 额度</h2>
+    <p class="qc-hint">有资格及期限的活动单独展示，不当作零元按量价，不计入中转站数量。</p>
+    ${meta.free_offers.map(offer => `<article class="qc-card" data-free-expires="${esc(offer.expires_at)}">
+      <div class="qc-cardhead"><h3>${esc(offer.name)}</h3><span class="qc-badge" data-free-status>${Date.parse(meta.generated_at) >= Date.parse(offer.expires_at) ? '按已公布期限已结束' : '限时活动 · 未实测'} </span></div>
+      <p class="qc-total"><strong>${esc(offer.headline)}</strong></p>
+      <p><code>${esc(offer.model_id)}</code></p>
+      <p>${esc(offer.eligibility)}</p><p>${esc(offer.quota)}</p>
+      <p class="qc-condition">${esc(offer.safety)}</p>
+      <p class="qc-hint">截止 ${esc(offer.expiry_label)} · 公开规则核查 ${esc(offer.verified_at)}</p>
+      ${/^https:\/\//.test(offer.source) ? `<a href="${esc(offer.source)}" target="_blank" rel="noopener">查看官方活动规则</a>` : ''}
+    </article>`).join('')}
+  </section>` : ''}
 
   <details class="qc-advanced">
     <summary>高级数据：全站明细与完整模型目录</summary>

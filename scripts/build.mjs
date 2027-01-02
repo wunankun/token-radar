@@ -364,6 +364,7 @@ const meta = {
       note: s.note || '',
       disabled_at: s.disabled_at || '',
     })),
+  free_offers: readJson(join(DATA, 'free-offers.json'), []),
   disclosure: config.disclosure,
   site: config.site,
 };

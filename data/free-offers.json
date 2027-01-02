@@ -1,0 +1,15 @@
+[
+  {
+    "id": "qiniu-conatus",
+    "name": "七牛云 Conatus Free",
+    "model_id": "qiniu/conatus-free",
+    "headline": "1 亿 Token / 天",
+    "eligibility": "完成实名认证且未受风控限制，无需充值；以账号控制台实际资格为准。",
+    "quota": "按账号共享（非每 Key），输入、输出与缓存命中输入均计量；每天北京时间 00:00 重置，未用不累计。",
+    "safety": "仅精确模型 ID 免费：额度用尽即拒绝，不自动扣费或切换收费模型；第三方工具若配置付费后备线路仍可能扣费。匿名融合模型，不等同于 DeepSeek/Kimi 等指定型号。",
+    "expires_at": "2027-01-31T23:59:00+08:00",
+    "expiry_label": "2027-01-31 23:59（北京时间）",
+    "verified_at": "2027-01-02",
+    "source": "https://www.qiniu.com/ai/free-models/conatus-2026"
+  }
+]

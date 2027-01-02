@@ -7,7 +7,7 @@
   const rows = data.rows.filter(r => !r.station.demo);
   const models = [...new Map(rows.map(r => [r.model.id, r.model])).values()]
     .sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'));
-  const quick = ['claude-sonnet-5-6', 'gpt-6.3-astra', 'deepseek-flash', 'kimi-k3-1-pro']
+  const quick = ['claude-sonnet-5-6', 'gpt-6.3-astra', 'deepseek-flash', 'kimi-k3-2-flash']
     .map(id => models.find(m => m.id === id)).filter(Boolean);
   const model = byId('qc-model'), query = byId('qc-search');
   const input = byId('qc-input'), output = byId('qc-output');
@@ -90,7 +90,8 @@
     const toSite = link(r.station.affiliate_url || r.station.homepage, r.station.affiliate_url ? '访问站点（推广链接）' : '访问站点', Boolean(r.station.affiliate_url));
     const note = [r.note, r.station.note].filter(Boolean).map(s => '<p>' + esc(s) + '</p>').join('');
     const calc = r.station.price_updated_at ? '报价记录于 ' + esc(r.station.price_updated_at) : '';
-    const fee = plan && numeric(plan.usd_per_month) ? 'US$' + format(plan.usd_per_month, 2) : '见套餐价目';
+    const fee = plan && numeric(plan.cny_per_month) ? '¥' + format(plan.cny_per_month, 2)
+      : plan && numeric(plan.usd_per_month) ? 'US$' + format(plan.usd_per_month, 2) : '见套餐价目';
     const result = market(r) ? '<strong>以实时成交价为准</strong>'
       : plan ? '<strong>' + fee + '</strong><span> / 月 · ' + esc(plan.plan || '订阅') + '</span>'
       : '<strong>' + total(effective) + '</strong><span> / 示例用量' + (r.peak ? '（谷时）' : '') + '</span>';
@@ -108,12 +109,16 @@
       + '</details></article>';
   }
   function reference(r, qty) {
-    const kind = r.price_source === 'reference' ? 'OpenRouter 参考价' : '官方直购价';
+    const kind = r.reference_label || (r.price_source === 'reference' ? 'OpenRouter 参考价' : '官方直购价');
     const peak = estimate(r.peak_cny, qty);
-    return '<div class="qc-ref"><span>' + kind + (r.peak ? '（谷时）' : '')
+    return '<div class="qc-ref"><span>' + esc(kind) + (r.peak ? '（谷时）' : '')
       + ' <strong>' + total(estimate(r.effective, qty)) + '</strong> / 示例用量'
       + (numeric(peak) ? '；峰时 ' + total(peak) : '') + '</span>'
-      + link(r.pricing_url, '查看参考价来源') + (r.note ? '<p class="qc-hint">' + esc(r.note) + '</p>' : '') + '</div>';
+      + link(r.pricing_url, '查看参考价来源') + (r.note ? '<p class="qc-hint">' + esc(r.note) + '</p>' : '') + '</div>'
+      + (r.extra_references || []).filter(ref => ref.currency === 'CNY').map(ref =>
+        '<div class="qc-ref"><span>' + esc(ref.label) + ' <strong>' + total(estimate(ref, qty)) + '</strong> / 示例用量</span>'
+        + link(ref.pricing_url, '查看原币价目') + '<p class="qc-hint">人民币 / 百万 token：输入 ' + price(ref.input)
+        + '，输出 ' + price(ref.output) + '，缓存命中 ' + price(ref.cache_read) + '。' + esc(ref.note || '') + '</p></div>').join('');
   }
   const group = (title, entries, qty, empty) => !entries.length && !empty ? '' :
     '<section class="qc-section"><h3>' + title + '</h3>' + (entries.length
@@ -215,5 +220,10 @@
     }
     shareStatus.hidden = false;
   });
+  const freeOffers = document.querySelectorAll?.('[data-free-expires]') || [];
+  for (const el of freeOffers) {
+    const expired = Date.now() >= Date.parse(el.dataset.freeExpires);
+    if (expired) el.querySelector('[data-free-status]').textContent = '按已公布期限已结束，请核对是否有新活动';
+  }
   options();
 })();

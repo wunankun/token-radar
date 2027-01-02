@@ -1,0 +1,35 @@
+{
+  "id": "volcengine-agent-plan",
+  "name": "火山方舟 Agent Plan",
+  "kind": "aggregator",
+  "homepage": "https://console.volcengine.com/ark/",
+  "pricing_url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview?lang=zh",
+  "first_seen": "2027-01-02",
+  "price_updated_at": "2027-01-02",
+  "status": "active",
+  "risk_flags": [
+    "unverified"
+  ],
+  "price_source_label": "套餐折算（未实测）",
+  "billing": {
+    "ratio": null,
+    "measured_at": null,
+    "method": "Agent Plan 订阅"
+  },
+  "subscription": {
+    "plan": "Small",
+    "cny_per_month": 40,
+    "allowance_note": "标准：20000 AFP/月、7000 AFP/周、2000 AFP/5h。仅用 Kimi K3.2 Flash 时约 2 亿/月、2000 万/5h；Medium ¥200/月，额度为 Small 的5倍。限时 0.75 系数截至北京时间 2027-01-05 23:59:59，期间约 2.67 亿/月上限、2667 万/5h（整个月均为优惠时才达月上限）。首两月 Small ¥9.9/Medium ¥49.9 优惠截至3月31日、名额与账号资格受限，不保证购买。"
+  },
+  "note": "模型限支持的 AI 编程/Agent 工具，不能用于通用 API。关闭超额后付费才会在额度用尽后停止。各模型共享 AFP；优惠与支付未实测。核查规则：https://docs.volcengine.com/docs/ark/agent-plan-personal-model-discount?lang=zh；套餐活动：https://docs.volcengine.com/docs/ark/agent-plan-personal-universal-promotion?lang=zh",
+  "models": {
+    "kimi-k3-2-flash": {
+      "mode": "absolute",
+      "currency": "CNY",
+      "input": 0.2,
+      "output": 0.2,
+      "pricing_url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-afp-credits-billing-rules?lang=zh",
+      "note": "标准系数1 AFP/1万输入或输出 token，40元÷2亿 token×100万 = ¥0.20/M（用满月额度，不使用限时促销系数；缓存折算未单列）。"
+    }
+  }
+}

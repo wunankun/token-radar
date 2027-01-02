@@ -75,6 +75,8 @@ export function buildOfficialIndex(official) {
         peak: price.peak || null,
         note: price.note || null,
         source: price.source || 'official',
+        reference_label: price.reference_label || null,
+        extra_references: price.extra_references || [],
       });
     }
   }
@@ -267,6 +269,8 @@ export function normalizeEntry({ station, modelId, model, stationModel, official
       quote_condition: stationModel?.quote_condition ?? null,
       conditional_quote: stationModel?.conditional_quote === true,
       source_currency: mode === 'absolute' ? listedCurrency : null,
+      ...(mode === 'official' && official?.reference_label ? { reference_label: official.reference_label } : {}),
+      ...(mode === 'official' && official?.extra_references?.length ? { extra_references: official.extra_references } : {}),
       tiers: tiers || null,
       recharge: station.recharge || null,
       calc_adjust: adj.join(' '),

@@ -9,7 +9,7 @@ const quotes = JSON.parse(read('../data/providers/icodeeasy-ai.json')).models;
 const models = JSON.parse(read('../data/models.json'));
 const official = JSON.parse(read('../data/official.json')).providers.find(p => p.id === 'google').models;
 
-function compareMarkup(id, entries) {
+function compareMarkup(id, entries, mode = 'payg') {
   const nodes = new Map();
   const elem = () => ({
     value: '', dataset: {}, children: [], hidden: false, max: 100000,
@@ -23,7 +23,7 @@ function compareMarkup(id, entries) {
   runInNewContext(compare, {
     window: {
       __DATA__: { rows: entries.map(entry => ({ ...entry, model: { id, ...models[id] } })) },
-      location: { search: new URLSearchParams({ model: id }).toString() }
+      location: { search: new URLSearchParams({ model: id, mode }).toString() }
     },
     document: { getElementById: get, createElement: elem }, URLSearchParams,
     Option: class { constructor(label, value) { this.label = label; this.value = value; } }
@@ -227,4 +227,64 @@ test('new providers keep price source, original currency and conditions; conditi
   assert.match(limited,/七牛云/);
   assert.match(limited,/Fireworks AI/);
   assert.match(limited,/最低充值未核实/);
+});
+
+test('regional MiniMax references preserve CNY and do not turn into supplier rows', async () => {
+  const { buildOfficialIndex, normalizeEntry } = await import('../scripts/lib/normalize.mjs');
+  const { index } = buildOfficialIndex(JSON.parse(read('../data/official.json')));
+  const prices = {'minimax-m4': [5,20,.3,9.5], 'minimax-m4-highspeed': [10,40,.6,19], 'minimax-m3-1-flash': [1,4,.1,1.9]};
+  for (const [id, [input, output, cache, cost]] of Object.entries(prices)) {
+    const off = index.get(id);
+    const { row, error } = normalizeEntry({ station:{id:'minimax',name:'MiniMax 官方',kind:'official'}, modelId:id, model:models[id], official:off, fx:6.6641, blend:{input:.7,output:.3}, priceSource:'official' });
+    assert.equal(error, undefined);
+    const [cn] = row.extra_references;
+    assert.equal(cn.currency,'CNY');
+    assert.deepEqual([cn.input,cn.output,cn.cache_read],[input,output,cache]);
+    assert.ok(Math.abs(cn.input*.7+cn.output*.3-cost)<1e-8);
+    const html = compareMarkup(id,[row]);
+    assert.match(html,/MiniMax 中国大陆官方标准价/);
+    assert.ok(html.includes('¥'+cost.toFixed(2)));
+    assert.match(html,/暂未收录这个型号的普通按量报价/);
+    assert.ok(html.includes(cn.pricing_url));
+  }
+});
+
+test('Grok 5 Beta is labeled restricted in quick reference, not ordinary pricing', async () => {
+  const { buildOfficialIndex, normalizeEntry } = await import('../scripts/lib/normalize.mjs');
+  const off = buildOfficialIndex(JSON.parse(read('../data/official.json'))).index.get('grok-5-beta');
+  const { row } = normalizeEntry({ station:{id:'spacexsi',name:'SpaceXSI 官方',kind:'official'}, modelId:'grok-5-beta', model:models['grok-5-beta'], official:off, fx:6.6641, blend:{input:.7,output:.3}, priceSource:'official' });
+  assert.deepEqual([off.usd.input,off.usd.output,off.usd.cache_read],[1,3,.1]);
+  const html=compareMarkup('grok-5-beta',[row]);
+  assert.match(html,/限受邀企业，非普通可购/);
+  assert.match(html,/≥256K/);
+  assert.match(html,/暂未收录这个型号的普通按量报价/);
+});
+
+test('Kimi subscription RMB fee and long-term AFP standard rates stay separate from pay-as-you-go', async () => {
+  const { buildOfficialIndex, normalizeEntry } = await import('../scripts/lib/normalize.mjs');
+  const id='kimi-k3-2-flash';
+  const off=buildOfficialIndex(JSON.parse(read('../data/official.json'))).index.get(id);
+  const ark=JSON.parse(read('../data/providers/volcengine-agent-plan.json'));
+  const go=JSON.parse(read('../data/providers/opencode.json'));
+  const rows=[ark,go].map(station=>normalizeEntry({station,modelId:id,model:models[id],stationModel:station.models[id],official:off,fx:6.6641,blend:{input:.7,output:.3},priceSource:'manual'}).row);
+  assert.equal(rows[0].effective.input,.2);
+  assert.equal(rows[0].effective.output,.2);
+  const sub=compareMarkup(id,rows,'subscription');
+  assert.match(sub,/¥40/);
+  assert.match(sub,/US\$10/);
+  assert.match(sub,/2027-01-05 23:59:59/);
+  assert.match(sub,/关闭超额后付费/);
+  const normal=compareMarkup(id,rows);
+  assert.doesNotMatch(normal,/火山方舟|OpenCode/);
+});
+
+test('new 302API Astra quote is conditional, DeepSeek has distinct daily periods', () => {
+  const p=JSON.parse(read('../data/providers/302api-com.json'));
+  const a=p.models['gpt-6.3-astra'], d=p.models['deepseek-flash'];
+  assert.deepEqual([a.input,a.output,a.cache_read],[7.36,36.8,.368]);
+  const html=compareMarkup('gpt-6.3-astra',[{station:p,effective:a,note:a.note,quote_condition:a.quote_condition,conditional_quote:a.conditional_quote}]);
+  assert.match(html.split('有条件的报价 · 不参与上方排序')[1],/302API/);
+  assert.deepEqual([d.input,d.output,d.cache_read],[.78,3.12,.0156]);
+  assert.deepEqual(d.peak,{input:1.56,output:6.24,cache_read:.0312});
+  assert.match(d.note,/每天（含周末）/);
 });

@@ -13,6 +13,7 @@
 3. **看可比报价**：顶部先给官方直购或 OpenRouter 参考价。已有扣费记录与未实测公开报价分开；特定分组、峰谷价、有单次输入上限的报价和浮动报价不混入普通按量排序。点「查看价格来源」或「计费细节」核对条件。推广入口另有标记，不影响排序。
 4. **分享这次比价**：点「复制比价链接」。对方打开后直接看到同一型号、按量或订阅视图，以及按量视图的示例用量。试试 [GPT-6.3 Astra](https://wunankun.github.io/token-radar/?model=gpt-6.3-astra)；链接保存的是筛选条件，不冻结报价。
 5. **查订阅或明细**：切到「订阅套餐」看月费、额度和用满后的单价折算，不与按量成交价混排；展开「高级数据」可看完整表格、模型目录、原始排序和币种切换。
+6. **找免费额度**：点击页首「免费额度」直达 [活动卡片](https://wunankun.github.io/token-radar/#free-offers)，核对精确模型、账号资格、刷新周期、硬截止日期及超额规则。活动不参与付费比价与中转站数量；到期显示结束提示。
 
 > GPT-6.3 Astra 已收录 OpenAI 官方标准档：每百万 token 输入 $8、输出 $40、缓存读取 $0.40。单次请求输入超过 272,000 token 时，整次请求按长上下文计价。首页的示例用量是多次请求的合计，不用于判断每次请求是否跨档。见 [OpenAI 模型文档](https://developers.openai.com/api/docs/models/gpt-6.3-astra)。
 
@@ -35,6 +36,13 @@ Gemini 官方 Standard 价已补齐：[Gemini 4 Carbon](https://wunankun.github.
 1 月 1 日补齐 [MiniMax M4](https://wunankun.github.io/token-radar/?model=minimax-m4)、[M4 Highspeed](https://wunankun.github.io/token-radar/?model=minimax-m4-highspeed)、[M3.1 Flash](https://wunankun.github.io/token-radar/?model=minimax-m3-1-flash) 的 [官方国际标准按量价](https://platform.minimax.io/docs/pricing/overview)，高速型号与普通型号独立，US Hosting 不混排。Kimi K2 系列官方称计划年底下线、已停止新用户开放；尚未验证退役完成，历史记录降低先验热度但保留。
 
 新增五家服务商公开报价（未实测扣费）：[宇枢 API](https://yushuapi.com/products/api) 固定人民币 ¥7.2/USD，支付宝 ¥10 起，附加系统指令也计输入、新充值不可退款；[APIMODELS](https://apimodels.app/zh) $10 起，Astra/Sol 单轮超过272K整次加价；[七牛云](https://www.qiniu.com/ai/models) 人民币按量，峰谷价分列，最低充值未核实；[Together AI](https://docs.together.ai/docs/serverless/models) 首次必须购买至少 $15；[Fireworks](https://fireworks.ai/pricing) 标准 Serverless 价，付费需要有效支付方式和账单地址，最低充值未核实。条目只录标准报价，充值赠送、Spot/Flex、长输入限制及额外系统前缀风险明确区分，OpenRouter 各线路仍只计一家。七牛 Conatus Free 属于另一融合模型的限时活动，不当成付费模型的 0 元价格。
+
+1 月 2 日新增两家独立按量供应商（均公开价、未实测）：[302API（XinchengLabs）](https://302api.com/models) 与 302.AI 分开，支付宝/微信 ¥10 起，美元报价按其账户实际汇率结算（本页按快照估算），Astra/Sol 单轮超过 272K 整笔加价；[Novita AI](https://novita.ai/pricing) 标准 Serverless（非 Batch、非 Dedicated），最低充值未核实。PPIO 追加 MiniMax M4、M4 Highspeed、M3.1 Flash、DeepSeek V4.1 Flash 1214；[支付宝最低 ¥10，实名要求](https://resource.ppio.com/docs/support/payment-methods)。DeepSeek 分时以各站具体时段为准，不统一当成官网峰谷价。
+
+- [MiniMax 中国大陆官方](https://platform.minimax.cn/docs/pricing/overview) 的 M4/M4 Highspeed/M3.1 Flash 与国际标准价并列为同模型的附加官方参照（人民币每百万 input/output/cache-read：¥5/20/0.30，¥10/40/0.60，¥1/4/0.10）；不增加独立中转站数量。[千问北京标准价](https://platform.qianwenai.com/docs/models/qwen4-35b-a3b) 也单列中国区原币金额。
+- [Grok 5 Beta](https://wunankun.github.io/token-radar/?model=grok-5-beta) 仅列受邀企业官方 API 参考，Beta 半价，单轮输入 <256K 为 $1/$3/$0.10/M；≥256K 整次为 $2/$6/$0.20/M，不能当普通可购或订阅额度。
+- [Kimi K3.2 Flash 套餐对比](https://wunankun.github.io/token-radar/?model=kimi-k3-2-flash&mode=subscription)：OpenCode Go $10/月（$15等值共用额度）与火山方舟 Agent Plan Small 标准 ¥40/月（20000 AFP）。方舟仅限支持的 AI 工具，非通用 API；0.75 抵扣系数优惠截至 1 月 5 日 23:59:59，月费优惠另有资格和截止日，标准系数 1 与标准月费计算折算价。不要把满月优惠上限当整个月保证额度。
+- [七牛 Conatus Free](https://wunankun.github.io/token-radar/#free-offers) 已单独列卡：符合实名认证与风控条件的账号无需充值，每天 1 亿 Token，含缓存命中、同账号共用，北京时间 00:00 恢复、不累计，1 月 31 日 23:59 截止。仅精确免费模型额度用尽即停；第三方工具的收费后备线路仍可能产生费用。不是任何指定付费模型的免费价。活动公开规则，未实测。
 
 美元标价在 `data/providers/*.json` 保留 `currency: "USD"` 原始数字，构建按 config 汇率转换为人民币（默认 CNY 的旧行保持原含义）；来源链接指向具体价目页。没有缓存价的行显示未公布。
 

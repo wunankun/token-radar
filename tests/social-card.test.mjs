@@ -16,3 +16,19 @@ test('social preview source is a 1200x630 PNG and both metadata URLs use its con
   assert.ok(html.includes('<meta property="og:image" content="' + url + '">'));
   assert.ok(html.includes('<meta name="twitter:image" content="' + url + '">'));
 });
+
+test('free offer is a clearly sourced separate card, including expired state on rebuilding', () => {
+  const config = JSON.parse(readFileSync(new URL('../config.json', import.meta.url)));
+  const free_offers = JSON.parse(readFileSync(new URL('../data/free-offers.json', import.meta.url)));
+  const meta = {counts:{},fx:config.fx,generated_at:'2027-01-02T00:00:00Z',free_offers};
+  const html = renderSite({meta,rows:[],models:{},config});
+  assert.match(html,/id="free-offers"/);
+  assert.match(html,/qiniu\/conatus-free/);
+  assert.match(html,/非每 Key/);
+  assert.match(html,/缓存命中输入均计量/);
+  assert.match(html,/不自动扣费或切换收费模型/);
+  assert.match(html,/2027-01-31 23:59/);
+  assert.ok(html.includes(free_offers[0].source));
+  const after = renderSite({meta:{...meta,generated_at:'2027-02-01T00:00:00Z'},rows:[],models:{},config});
+  assert.match(after,/按已公布期限已结束/);
+});

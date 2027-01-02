@@ -145,6 +145,10 @@
               "type": "number",
               "exclusiveMinimum": 0
             },
+            "cny_per_month": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
             "allowance_note": {
               "type": "string"
             }
